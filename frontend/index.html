@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore product alternatives based on features, price, and brand. Search the catalog, find similar products, and compare specifications side by side.">
+  <title>Similar Products Finder</title>
+  <link rel="icon" href="/assets/icons/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/panels.css">
+  <link rel="stylesheet" href="/css/chat.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}</script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#explore">Skip to products</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="logo" href="#home"><img src="/assets/logo/logo.svg" alt="" width="30" height="30">Similar<span>Products</span></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#explore">Explore</a>
+        <button data-action="compare">Compare <span id="compare-count" hidden></span></button>
+        <a href="/customer-segmentation">Customer Segmentation</a>
+        <a href="#how">How It Works</a>
+      </nav>
+      <div class="utilities">
+        <button class="icon-btn mobile" id="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="nav-search" data-icon="search"></button>
+        <form class="search" id="nav-search" role="search" aria-label="Quick search">
+          <i data-icon="search"></i>
+          <input type="search" aria-label="Search products" placeholder="Search products..." autocomplete="off" maxlength="150">
+          <kbd>Ctrl K</kbd>
+          <div class="suggestions" hidden></div>
+        </form>
+        <button id="theme" class="icon-btn" aria-label="Toggle dark mode"></button>
+        <button id="menu" class="icon-btn mobile" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false" data-icon="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="alert" role="alert" hidden></div>
+
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap intro">
+        <div class="copy">
+          <h1 id="headline">Find more products like the ones you love.</h1>
+          <p>Explore alternatives based on features, price, and brand.</p>
+          <form class="search" id="hero-search" role="search" aria-label="Find a product">
+            <i data-icon="search"></i>
+            <input type="search" aria-label="Search by product, brand, or feature" maxlength="150" autocomplete="off" placeholder="Search by product, brand, or feature...">
+            <button type="submit" class="primary">Explore products <i data-icon="right"></i></button>
+            <div class="suggestions" hidden></div>
+          </form>
+          <div class="hero-actions">
+            <button class="demo-link" data-action="demo"><i data-icon="play"></i> Try an example</button>
+          </div>
+        </div>
+        <div class="visual" aria-label="Featured product and its top three matches">
+          <div id="preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div id="stats" class="wrap" aria-label="Catalog overview"></div>
+    </div>
+
+    <section id="explore" class="wrap section" aria-labelledby="catalog-title">
+      <div class="toolbar">
+        <div class="heading">
+          <h2 id="catalog-title">Explore products</h2>
+          <span id="count" aria-live="polite"></span>
+        </div>
+        <div class="controls">
+          <button class="secondary" data-action="filters"><i data-icon="filter"></i>Filters<span id="filter-count"></span></button>
+          <label class="select"><select id="category" aria-label="Category"><option value="">All Categories</option></select><i data-icon="down"></i></label>
+          <label class="select"><span>Sort by</span><select id="sort" aria-label="Sort by">
+            <option value="featured">Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating_desc">Top Rated</option>
+            <option value="name_asc">Name: A–Z</option>
+          </select><i data-icon="down"></i></label>
+          <div class="switch">
+            <button data-view="grid" aria-label="Grid view" aria-pressed="true" data-icon="grid"></button>
+            <button data-view="list" aria-label="List view" aria-pressed="false" data-icon="list"></button>
+          </div>
+        </div>
+      </div>
+      <div id="category-pills" class="category-pills" aria-label="Quick category filter"></div>
+      <div id="applied"></div>
+      <div id="catalog" class="cards"></div>
+      <nav id="pages" aria-label="Catalog pages"></nav>
+    </section>
+
+    <section id="demos" class="wrap section" aria-labelledby="demo-title">
+      <div class="section-head">
+        <div>
+          <h2 id="demo-title">Similarity examples</h2>
+          <p>Select a product to inspect its five closest matches and why they align.</p>
+        </div>
+      </div>
+      <div id="examples"></div>
+    </section>
+
+    <section id="how" class="wrap section" aria-labelledby="how-title">
+      <div class="how-header">
+        <div>
+          <h2 id="how-title">How similarity is calculated</h2>
+          <p>Every product is represented as a normalized feature vector across category, text, price, and brand.</p>
+        </div>
+        <div class="how-diagrams" aria-hidden="true">
+          <img src="/assets/illustrations/similarity-diagram.svg" alt="" width="240" height="120" loading="lazy">
+          <img src="/assets/illustrations/comparison-feature.svg" alt="" width="180" height="100" loading="lazy">
+        </div>
+      </div>
+      <ol id="workflow"></ol>
+      <div class="formula">
+        <h3>Cosine similarity = (A · B) / (‖A‖ × ‖B‖)</h3>
+        <p>Consider two simplified vectors: if A = [1, 0] and B = [4, 3], their dot product is 1 × 4 + 0 × 3 = 4.
+        Their lengths are √1 = 1 and √(16 + 9) = 5. Dividing 4 by (1 × 5) gives 0.8, or <strong>80% similarity</strong>.
+        The full catalog uses many more dimensions. A higher score indicates closer attributes—it is a similarity score, not a purchase prediction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <strong>Similar Products Finder</strong>
+        <p>Attribute-based product discovery and comparison.</p>
+      </div>
+      <p>Sample catalog · Illustrative imagery and INR pricing</p>
+      <a href="/docs">API documentation <i data-icon="external"></i></a>
+    </div>
+  </footer>
+
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <form id="filters">
+      <div class="heading">
+        <h2 id="drawer-title">Filters</h2>
+        <button type="button" data-action="close" class="icon-btn" aria-label="Close filters" data-icon="close"></button>
+      </div>
+      <label>Category<select name="category"></select></label>
+      <label>Brand<select name="brand"></select></label>
+      <fieldset><legend>Price range (₹)</legend>
+        <div class="range">
+          <label>Minimum<input name="min_price" type="number" min="0" step="0.01" placeholder="Min"></label>
+          <label>Maximum<input name="max_price" type="number" min="0" step="0.01" placeholder="Max"></label>
+        </div>
+      </fieldset>
+      <div class="drawer-actions">
+        <button class="primary">Apply filters</button>
+        <button type="button" class="secondary" data-action="clear">Clear filters</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-head">
+      <button id="back" class="icon-btn" data-icon="left" aria-label="Go back" hidden></button>
+      <h2 id="panel-title"></h2>
+      <button data-action="close" class="icon-btn" aria-label="Close dialog" data-icon="close"></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+
+  <div id="tray" hidden></div>
+  <div id="notice" role="status"></div>
+  <aside id="chat" aria-label="Product finder" hidden></aside>
+  <button id="chat-toggle" aria-label="Open product finder" aria-expanded="false" aria-controls="chat" data-icon="chat"></button>
+  <noscript>Please enable JavaScript to browse this catalog.</noscript>
+</body>
+</html>

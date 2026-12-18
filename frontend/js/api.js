@@ -1,4 +1,8 @@
 // One place to handle HTTP errors, timeouts and query-string encoding.
+/**
+ * Send a same-origin API request and turn HTTP, network, and timeout failures
+ * into readable errors that the calling view can display.
+ */
 export async function request(path, params = {}, options = {}) {
   const url = new URL(path, location.origin);
   for (const [key, value] of Object.entries(params)) {

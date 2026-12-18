@@ -1,4 +1,5 @@
 /* Share typography, controls, spacing and theme variables with the catalog. */
+/* Dashboard header, navigation, and shared layout */
 .analytics { --gap: 20px; --pad: 23px; --dim: color-mix(in srgb,var(--secondary) 90%,var(--ink)) }
 .analytics main { padding: 35px 0 56px; min-height: calc(100vh - 200px) }
 .analytics [data-motion] { flex-shrink: 0 }
@@ -39,6 +40,7 @@
 .analytics .unit, .analytics .box-note { font-size: 12.5px; color: var(--dim) }
 .box-note { padding: 16px var(--pad); border-top: 1px solid var(--line) }
 .box-note button { margin-left: 8px; font-size: inherit }
+/* Summary cards, metrics, and chart legends */
 .kpis { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); overflow: hidden }
 .kpi {
   min-width: 0; padding: 20px var(--pad); display: grid; grid-template-columns: 40px minmax(0,1fr);
@@ -71,6 +73,7 @@ button.kpi:focus-visible { outline-offset: -3px }
 .dot { display:inline-block; width:9px; height:9px; border-radius:50%; flex:none }
 .segment-badge { color:var(--ink); gap:7px; border-radius: 6px; font-size:12px; font-weight:520; width:fit-content; padding:4px 9px; background:color-mix(in srgb,var(--tint) 10%,var(--panel)); white-space: nowrap }
 [data-theme=dark] .segment-badge { background:color-mix(in srgb,var(--tint) 20%,var(--panel)) }
+/* Customer tables, filters, and pagination */
 .data-table { width:100%; border-collapse:collapse; font-size:13px }
 .data-table th, .data-table td { padding:14px 10px; text-align:left; border-top:1px solid var(--line); line-height:1.45 }
 .data-table tr > :first-child { padding-left:var(--pad) }
@@ -96,6 +99,7 @@ button.kpi:focus-visible { outline-offset: -3px }
 [data-task=ranges][aria-expanded=true] { background:var(--soft); border-color:var(--accent) }
 .pager { padding:15px var(--pad); justify-content:flex-end; border-top:1px solid var(--line); font-size:13px; gap:16px }
 .pager button { font-size:13px; min-height:36px }
+/* Customer profiles, model details, and demo panels */
 .profile { gap:14px; flex-wrap:wrap }
 .profile h2 { font-size:22px }
 .profile > span:last-child { font-size:13px }
@@ -142,6 +146,7 @@ button.kpi:focus-visible { outline-offset: -3px }
 #chat .customer-reply { display:grid; gap:8px; margin-top:8px }
 #chat .customer-reply a { color:var(--accent); font-weight:550 }
 
+/* Tablet and mobile layouts */
 @media(max-width:1190px) {
   .analytics { --pad:17px; --gap:15px }
   .metric-label { font-size:12px }

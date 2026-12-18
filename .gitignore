@@ -24,6 +24,14 @@ dist/
 credentials*.json
 secrets*.json
 
+# Keep local customer and transaction exports out of version control.
+backend/data/local/
+backend/data/private/
+backend/data/*-local.csv
+backend/data/*-private.csv
+backend/data/*-personal.csv
+backend/data/*-real.csv
+
 .env
 .env.*
 !.env.example

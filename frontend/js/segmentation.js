@@ -41,6 +41,8 @@ function explore(params) {
 }
 
 async function load(refresh = false) {
+  // Keep the last complete snapshot until summary, model metrics, and chart data
+  // have all loaded successfully.
   if (loading) return;
   loading = true;
   summaryButton.disabled = exportButton.disabled = true;
@@ -88,6 +90,8 @@ function redraw() {
 }
 
 async function render(scroll = true) {
+  // Route changes invalidate pending detail/list requests so stale responses
+  // cannot replace the view the user has navigated to.
   if (!summary) return;
   const version = ++routeVersion;
   orderVersion++;
@@ -132,6 +136,7 @@ async function render(scroll = true) {
 window.addEventListener("hashchange", () => render());
 
 function wireFilters() {
+  // Reapply filters on submit/select changes and debounce free-text searches.
   const form = $("#customer-filters");
   const apply = () => {
     clearTimeout(searchTimer);
@@ -253,6 +258,8 @@ function setTheme(dark) {
 }
 $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme !== "dark");
 
+// Dashboard controls are regenerated during navigation, so handle their clicks
+// at the document level instead of binding a new listener after every render.
 document.addEventListener("click", e => {
   if (!e.target.closest(".utilities")) menus();
   const button = e.target.closest("button");

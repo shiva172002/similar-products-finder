@@ -11,7 +11,7 @@ export function clearCharts() {
   charts.clear();
 }
 
-function draw(id, type, data, options = {}, plugins = []) {
+export function draw(id, type, data, options = {}, plugins = []) {
   const canvas = document.getElementById(id);
   if (!canvas) return;
   charts.get(id)?.destroy();
@@ -40,7 +40,7 @@ function draw(id, type, data, options = {}, plugins = []) {
   return chart;
 }
 
-function axis(title = "") {
+export function axis(title = "") {
   return {
     border: { display: false }, grid: { color: css("line"), drawTicks: false },
     ticks: { padding: 8, maxTicksLimit: 6, precision: 0 },

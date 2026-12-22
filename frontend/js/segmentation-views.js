@@ -162,7 +162,8 @@ export function detail(c) {
     ["Frequency", count(c.rfm.frequency) + " orders", c.rfm_scores.frequency_score,"Each qualifying order counts once, even with several items."],
     ["Monetary", money(c.rfm.monetary), c.rfm_scores.monetary_score,"Net spending after discounts and refunds."],
   ] : [];
-  return `<a class="text-link" href="#explorer">← Customer Explorer</a>
+    return `<div class="box-top"><a class="text-link" href="#explorer">← Customer Explorer</a>
+    <a class="text-link" href="/churn-prediction#customer/${c.customer_id}">View churn analysis →</a></div>
   <section class="box padded">
     <div class="profile"><span class="avatar" data-motion="profile"></span>
       <div><h2>${esc(c.customer_name)}</h2><p>${c.customer_id} · ${esc(c.city)}, ${esc(c.state)}</p></div>

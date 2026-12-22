@@ -6,7 +6,7 @@ export async function request(path, params = {}, options = {}) {
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), options.method === "POST" ? 60000 : 15000);
+  const timeout = setTimeout(() => controller.abort(), options.method === "POST" || path.startsWith("/forecast") ? 60000 : 15000);
   try {
     const response = await fetch(url, { ...options, signal: controller.signal });
     const body = await response.json();

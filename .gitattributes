@@ -1,0 +1,4 @@
+# Keep checksum-protected bundles byte-identical on all platforms.
+backend/models/churn_* -text
+backend/models/sales_forecast_* -text
+backend/data/sales_history.csv -text

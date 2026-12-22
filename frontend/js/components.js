@@ -134,7 +134,8 @@ export function detail(p) {
       <h3>${esc(p.product_name)}</h3>
       <div class="meta"><b class="price">${money(p.price)}</b>${stock(p)}</div>
       <p>${esc(p.description)}</p>
-      <dl class="specs">${specs.join("")}</dl>
+        <dl class="specs">${specs.join("")}</dl>
+        <a href="/sales-forecasting?product_id=${p.product_id}" style="color:var(--accent)">View sales forecast →</a>
       <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       ${topCount(5)}
       <button class="primary" data-similar="${p.product_id}">${icon("similar")} Find Similar Products</button>

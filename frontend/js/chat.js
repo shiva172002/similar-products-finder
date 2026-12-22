@@ -101,7 +101,7 @@ async function reply(question, page = 1) {
 
 // Only the analytics page supplies this optional handler. The storefront
 // never imports the customer API or sends it any chat text.
-export function initChat({ compare, customerReply = null }) {
+export function initChat({ compare, customerReply = null, forecasting = false }) {
   const panel = document.querySelector("#chat");
   const toggle = document.querySelector("#chat-toggle");
   panel.innerHTML = `
@@ -121,7 +121,7 @@ export function initChat({ compare, customerReply = null }) {
 
   const input = panel.querySelector("#chat-text");
   if (customerReply) {
-    input.placeholder = "Ask about customers…";
+    input.placeholder = forecasting ? "Ask about sales forecasts…" : "Ask about customers…";
     input.setAttribute("aria-label", "Ask the analytics assistant");
   }
   const log = panel.querySelector("#chat-log");
@@ -143,7 +143,9 @@ export function initChat({ compare, customerReply = null }) {
     send.disabled = false;
     input.value = "";
     log.replaceChildren();
-    if (customerReply) {
+    if (forecasting) {
+      message("Explore synthetic product demand."+prompts(["Forecast product 1 for 14 days","Highest demand","Explain LSTM"]));
+    } else if (customerReply) {
       message(`Explore the synthetic customers or ask about the product catalog.${prompts([
         "Show high-value customers", "Show at-risk customers", "Which segment generates the most revenue?",
         "What does recency mean?", "Explain K-Means clustering",

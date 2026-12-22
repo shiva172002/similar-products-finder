@@ -18,7 +18,8 @@ from backend.config import (
     REFERENCE_DATE,
     TRANSACTIONS_PATH,
 )
-from backend.routes import customers, health, products, segments
+from backend.routes import churn, customers, forecast, health, products, segments
+from backend.services.churn_prediction import ChurnService
 from backend.services.data_loader import load_products
 from backend.services.segmentation_service import SegmentationService
 from backend.services.similarity_engine import ProductNotFound, SimilarityEngine
@@ -53,6 +54,8 @@ def create_app(
             customers_path, transactions_path, reference_date, start_date
         )
         app.state.segmentation = service
+        app.state.churn = ChurnService()
+        app.state.forecast = forecast.ForecastService()
         if app.state.engine is not None:
             try:
                 service.refresh(app.state.engine.products)
@@ -73,6 +76,18 @@ def create_app(
     app.include_router(products.router)
     app.include_router(customers.router)
     app.include_router(segments.router)
+    app.include_router(churn.router)
+    app.include_router(forecast.router)
+
+    @app.get("/sales-forecasting", include_in_schema=False)
+    @app.get("/sales-forecasting.html", include_in_schema=False)
+    def sales_forecasting() -> FileResponse:
+        return FileResponse(FRONTEND_DIR / "sales-forecasting.html")
+
+    @app.get("/churn-prediction", include_in_schema=False)
+    @app.get("/churn-prediction.html", include_in_schema=False)
+    def churn_prediction() -> FileResponse:
+        return FileResponse(FRONTEND_DIR / "churn-prediction.html")
 
     @app.exception_handler(ProductNotFound)
     async def missing_product(request: Request, error: ProductNotFound) -> JSONResponse:

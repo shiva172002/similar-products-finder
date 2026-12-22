@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Churn Prediction · Similar Products Finder</title>
+  <link rel="icon" href="/assets/icons/mark.svg">
+  <link rel="preload" href="/assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/panels.css">
+  <link rel="stylesheet" href="/css/chat.css">
+  <link rel="stylesheet" href="/css/segmentation.css">
+  <link rel="stylesheet" href="/css/churn-prediction.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}</script>
+  <script defer src="/assets/vendor/chart.umd.js"></script>
+  <script type="module" src="/js/churn-prediction.js"></script>
+</head>
+<body class="analytics">
+  <a class="skip" href="#workspace">Skip to analytics</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="logo" href="/"><img src="/assets/logo/logo.svg" alt="" width="30" height="30">Similar<span>Products</span></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/#explore">Explore</a><a href="/?compare=open">Compare</a>
+        <a href="/customer-segmentation">Customer Segmentation</a>
+        <a href="/churn-prediction" aria-current="page" data-motion="churn">Churn Prediction</a>
+        <a href="/sales-forecasting" data-motion="forecast">Sales Forecasting</a>
+        <a href="/#how">How It Works</a>
+      </nav>
+      <div class="utilities">
+        <button class="icon-btn mobile" id="search-toggle" data-motion="search" aria-controls="nav-search" aria-expanded="false" aria-label="Search customers"></button>
+        <form class="search" id="nav-search" role="search">
+          <span data-motion="search"></span>
+          <input type="search" aria-label="Search customers" placeholder="Search customers..." autocomplete="off" maxlength="80">
+          <kbd>Ctrl K</kbd>
+        </form>
+        <button id="theme" class="icon-btn" data-motion="moon" aria-label="Toggle dark mode"></button>
+        <button id="menu" class="icon-btn mobile" data-motion="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="dash-title">
+      <div>
+        <h1>Churn Prediction</h1>
+        <p>Identify customers who are likely to stop purchasing and discover opportunities to improve customer retention.</p>
+      </div>
+      <div class="dash-actions">
+        <button id="refresh" class="secondary" data-motion="refresh">Refresh predictions</button>
+        <button id="export" class="primary" data-motion="download" disabled>Export CSV</button>
+      </div>
+    </div>
+    <div class="snapshot">
+      <span class="sample">Synthetic data</span>
+      <span id="reference"></span>
+      <span id="trained"></span>
+    </div>
+    <nav class="subnav" aria-label="Customer analytics">
+      <a href="#overview" data-motion="analysis">Overview</a>
+      <a href="#risk" data-motion="risk">Customer Risk</a>
+      <a href="#predict" data-motion="network">Predict Churn</a>
+      <a href="#retention" data-motion="retain">Retention Insights</a>
+      <a href="#model" data-motion="evaluation">Model Performance</a>
+      <a href="#learn" data-motion="training">How It Works</a>
+      <a href="#demo" data-motion="play">Try Demo</a>
+    </nav>
+    <div id="dash-alert" role="alert" hidden></div>
+    <section id="workspace" tabindex="-1" aria-label="Analytics">
+      <div class="empty" role="status"><span data-motion="segments"></span>Loading customer analytics…</div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>Similar Products Finder</strong>
+    <p>Synthetic customers and orders · No campaigns are sent</p>
+    <a href="/docs">API documentation</a>
+  </div></footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-head">
+      <h2 id="panel-title">Similar products</h2>
+      <button class="icon-btn" data-close data-motion="close" aria-label="Close dialog"></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <aside id="chat" aria-label="Analytics assistant" hidden></aside>
+  <button id="chat-toggle" data-motion="chat" aria-label="Open analytics assistant" aria-expanded="false" aria-controls="chat"></button>
+  <noscript>Enable JavaScript to view customer analytics.</noscript>
+</body>
+</html>

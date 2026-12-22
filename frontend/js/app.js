@@ -448,6 +448,10 @@ adaptSearch();
 all("[data-icon]").forEach(el => el.innerHTML = icon(el.dataset.icon));
 $("#workflow").innerHTML = ui.workflow();
 theme(document.documentElement.dataset.theme === "dark");
+import { animateIcons } from "/assets/motion-icons/segmentation.js";
+animateIcons($("#nav"));
+const similarQuery = new URLSearchParams(location.search).get("similar");
+if (/^\d+$/.test(similarQuery)) similar(similarQuery);
 initChat({ compare });
 init();
 

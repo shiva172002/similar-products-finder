@@ -10,6 +10,122 @@ The same server now includes **[Customer Segmentation](#customer-segmentation)**
 
 ![Similarity AI product search and live recommendation preview](docs/storefront.png)
 
+## Project 3 · Sales demand forecasting
+
+[Sales dashboard](http://127.0.0.1:8000/sales-forecasting) · [Backtest](http://127.0.0.1:8000/sales-forecasting#backtest) · [Setup, data, model and evaluation](docs/SALES_FORECASTING.md)
+
+The shared LSTM estimates daily quantities for **7, 14 or 30 days** across 150 products and ten categories. The [sample data](backend/data/sales_history.csv) is synthetic and independent of the customer orders. The supplied [trained model](backend/models/sales_forecast_model.keras) uses lagged sales, moving averages and cyclical weekday and month features. Product-level daily RMSE on five 30-day hold-out blocks was **5.68 units** compared with **6.36** for a seven-day average. See the [full report](backend/models/sales_forecast_metrics.json).
+
+From the repository root, use the existing environment and start the shared server.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app
+```
+
+Open the dashboard and try the Apple iPhone 15, Sony WH-1000XM5 or Nike Air Max 270 cards. Compare recent sales with the dashed forecast, then switch to Backtest for held-out outcomes. The stock calculator uses hypothetical inputs.
+
+```powershell
+Invoke-RestMethod 'http://127.0.0.1:8000/forecast' -Method Post -ContentType 'application/json' -Body '{"product_id":1,"horizon_days":7}'
+Invoke-RestMethod 'http://127.0.0.1:8000/forecast' -Method Post -ContentType 'application/json' -Body '{"category":"Shoes","horizon_days":30}'
+.\.venv\Scripts\python.exe -m backend.training.evaluate_forecast_model
+```
+
+For controlled retraining use `python -m backend.training.train_forecast_model` in the activated environment and restart the app. This replaces only forecasting artifacts. The existing [health endpoint](http://127.0.0.1:8000/health) supports [optional forecasting diagnostics](http://127.0.0.1:8000/health?include_forecast=true).
+
+## Customer churn prediction
+
+[Open Churn Prediction](http://127.0.0.1:8000/churn-prediction) · [Try Demo](http://127.0.0.1:8000/churn-prediction#demo) · [Performance](http://127.0.0.1:8000/churn-prediction#model) · [Interactive network](http://127.0.0.1:8000/churn-prediction#learn)
+
+Start with product similarity, use RFM and K-Means to describe buyers, then learn from past outcomes to estimate future inactivity. The three modules share one server and the original CSVs. [Pipeline and nine diagrams](docs/CHURN_PREDICTION.md) · [Inputs and worked JSON](docs/CHURN_FEATURES.md) · [Results and limitations](docs/MODEL_EVALUATION.md) · [Retention rules](docs/RETENTION_STRATEGIES.md)
+
+**Demonstration only.** For customers who bought in the previous 60 days, the network estimates no qualifying purchase in the next 60 days. On the newest period its ROC-AUC was 0.543 versus 0.606 for recency logistic regression. The selected cutoff generated 2,394 false positives. The dashboard separates risk bands, historical outcomes and marketing suggestions.
+
+### Windows and VS Code
+
+Use the existing 64-bit environment. Python 3.14.3, TensorFlow 2.22.0 and Keras 3.16.0 were tested locally. For a fresh checkout create it with `py -3.14 -m venv .venv` first. In VS Code select `.venv\Scripts\python.exe`. The standard `.\run.bat` launches the app using the included weights. For manual startup run the following in PowerShell from the repository root.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+python -c "import tensorflow as tf; print(tf.__version__, tf.keras.__version__)"
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+If script activation is disabled use `.venv\Scripts\python.exe` in place of `python`. In a second terminal use the same environment. The first churn request loads TensorFlow and can take several seconds.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+Start-Process 'http://127.0.0.1:8000/'
+Start-Process 'http://127.0.0.1:8000/churn-prediction'
+Start-Process 'http://127.0.0.1:8000/docs'
+Invoke-RestMethod 'http://127.0.0.1:8000/health?include_segmentation=true&include_churn=true'
+Invoke-RestMethod 'http://127.0.0.1:8000/churn/summary'
+Invoke-RestMethod 'http://127.0.0.1:8000/churn/model-metrics'
+Invoke-RestMethod 'http://127.0.0.1:8000/churn/predict' -Method Post -ContentType 'application/json' -Body '{"customer_id":"CUST0525"}'
+python -m pytest -q
+python -m pip install selenium
+python tools/browser_tests.py
+python tools/segmentation_browser_tests.py
+python tools/churn_browser_tests.py
+```
+
+Chrome and Selenium are only needed for browser tests. They exercise the running server, including analytics refresh and temporary CSV exports. To explore scores open CUST0525, CUST0151 or CUST0015 in Customer Risk. In Predict Churn choose Load Example, Compare Scenarios, adjust monthly spending and compare again. Ask the analytics assistant “Why is CUST0525 likely to churn?” The shopping assistant stays separate.
+
+### Controlled retraining
+
+Stop the server and back up `backend/models` before replacing the bundle. Input preparation uses existing data in memory. The first command validates snapshot creation without writing CSVs. The last command reloads the saved network and recomputes test metrics without fitting.
+
+```powershell
+python -m backend.services.churn_features
+python -m backend.training.train_churn_model
+python -m backend.training.evaluate_churn_model
+.\run.bat
+```
+
+Set `HORIZON` to 60 or 90 in `backend/churn_config.py` before training. `THRESHOLD = None` selects validation F1, or supply a fixed decimal cutoff before training. `BANDS` sets display thresholds separately. Keep each generated bundle together. Restart after replacing artifacts. For HTTP 503 check the extended health endpoint, verify dependencies, restore matching files or retrain. Only use trusted local bundles. There is no authentication. Use synthetic records and keep the demo on loopback.
+
+### Churn API
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/churn/summary` · `/churn/analytics` | Eligibility, exposure, demos, chart data |
+| GET | `/churn/customers` | Search, segment, status, risk, declining, min/max spending, recency and probability, descending sort and pagination |
+| GET | `/churn/customer/{customer_id}` · `/churn/retention/{customer_id}` | Full profile and sensitivity or suggested actions |
+| POST | `/churn/predict` | Exactly one of customer_id or the ten numerical features |
+| POST | `/churn/predict-batch` | JSON object with customer_ids array of 1–200 IDs. Uses cached vectorised scores |
+| GET | `/churn/model-metrics` · `/churn/feature-importance` | Saved evaluation, history and permutation analysis |
+| POST | `/churn/refresh` | Rescore snapshot with `X-Requested-With: XMLHttpRequest` |
+| GET | `/health?include_churn=true` | Opt-in diagnostic fields preserve the original health response |
+
+Example filter — `/churn/customers?min_probability=0.3&sort=monetary&page_size=12`. API probabilities use fractions. The UI displays percentages. Invalid inputs return 422 and unknown IDs return 404.
+
+### Integration map
+
+```text
+backend/
+  main.py, routes/health.py             shared registration and optional diagnostics
+  churn_config.py, churn_schemas.py     configuration and validation
+  routes/churn.py                       HTTP interface
+  services/
+    churn_features.py                   historical windows, labels, temporal splits
+    churn_preprocessing.py              train-only NumPy transformations
+    churn_model.py                      Keras construction and bundle loading
+    churn_prediction.py                 scoring, explanations, analytics, demo selection
+    retention_recommendations.py        marketing rules
+  training/                             train_churn_model.py, evaluate_churn_model.py
+  models/                               churn_model.keras, churn_scaler.npz, JSON reports, MODEL.md
+  tests/                                test_churn_features.py, test_churn_api.py
+frontend/
+  churn-prediction.html, css/churn-prediction.css
+  js/churn-{api,charts,chat,learning,motion,prediction,simulator,views}.js
+  assets/motion-icons/segmentation.js   shared Canvas icons
+tools/churn_browser_tests.py            live Chrome checks
+docs/                                   four linked technical guides
+```
+
+Existing integration points include `frontend/index.html`, `customer-segmentation.html`, `css/panels.css`, `js/app.js` and `js/segmentation-{views,charts,chat}.js`. The original similarity, RFM and K-Means implementations remain unchanged. `.gitattributes` preserves artifact byte checksums across Windows checkouts.
+
 ## The problem and the goal
 
 A search for “phone” gives you a list. Once you pick a model, a more useful question is “Which other products have similar features at a comparable price?” An exact filter can miss a close alternative from another brand.
@@ -20,7 +136,7 @@ This project has three objectives.
 - Explain the ranking with shared attributes and a numerical breakdown that adds up to the score.
 - Make the entire path from CSV to browser easy to inspect, test and change while learning Python.
 
-All prices, ratings, availability and specifications are **sample data**. The AI-generated product images are illustrative. Product ranking uses no customer history. Both modules run without paid services, API keys or a cloud database.
+All prices, ratings, availability and specifications are **sample data**. The AI-generated product images are illustrative. Product ranking uses no customer history. All three modules run without paid services, API keys or a cloud database.
 
 ## Run on Windows
 

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Forecasting · Similar Products Finder</title>
+  <link rel="icon" href="/assets/icons/mark.svg">
+  <link rel="preload" href="/assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/panels.css">
+  <link rel="stylesheet" href="/css/chat.css">
+  <link rel="stylesheet" href="/css/segmentation.css">
+  <link rel="stylesheet" href="/css/sales-forecasting.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}</script>
+  <script defer src="/assets/vendor/chart.umd.js"></script>
+  <script type="module" src="/js/sales-forecasting.js"></script>
+</head>
+<body class="analytics">
+  <a class="skip" href="#workspace">Skip to analytics</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="logo" href="/"><img src="/assets/logo/logo.svg" alt="" width="30" height="30">Similar<span>Products</span></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/#explore">Explore</a><a href="/?compare=open">Compare</a>
+        <a href="/customer-segmentation">Customer Segmentation</a>
+        <a href="/churn-prediction" data-motion="churn">Churn Prediction</a>
+        <a href="/sales-forecasting" aria-current="page" data-motion="forecast">Sales Forecasting</a>
+        <a href="/#how">How It Works</a>
+      </nav>
+      <div class="utilities">
+        <button class="icon-btn mobile" id="search-toggle" data-motion="search" aria-controls="nav-search" aria-expanded="false" aria-label="Search products"></button>
+        <form class="search" id="nav-search" role="search">
+          <span data-motion="search"></span>
+          <input type="search" aria-label="Search products" placeholder="Search products..." autocomplete="off" maxlength="80">
+          <kbd>Ctrl K</kbd>
+        </form>
+        <button id="theme" class="icon-btn" data-motion="moon" aria-label="Toggle dark mode"></button>
+        <button id="menu" class="icon-btn mobile" data-motion="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="dash-title">
+      <div><h1>Sales Demand Forecasting</h1>
+      <p>Compare recent sales with projected demand to plan your next stock order.</p></div>
+      <button class="secondary" data-motion="download" id="export" disabled>Export CSV</button>
+    </div>
+    <div class="snapshot"><span class="sample">Synthetic sales</span><span id="reference">Loading model…</span></div>
+    <nav class="subnav" aria-label="Forecast tools">
+      <a href="#forecast" data-motion="forecast">Forecast</a>
+      <a href="#backtest" data-motion="behaviour">Backtest</a>
+      <a href="#inventory" data-motion="orders">Inventory planning</a>
+      <a href="#model" data-motion="evaluation">Model performance</a>
+    </nav>
+    <form id="selection" class="box padded">
+      <label>Forecast by<select id="kind"><option value="product_id">Product</option><option value="category">Category</option></select></label>
+      <label><span id="item-label">Product</span><select id="item" required></select></label>
+      <label>Forecast horizon<select id="horizon"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+      <label id="origin-label" hidden>Forecast as of<select id="origin"></select></label>
+      <button id="generate" class="primary" disabled>Generate forecast</button>
+    </form>
+    <div id="dash-alert" role="alert" hidden></div>
+    <section id="workspace" aria-label="Forecast results" aria-live="polite"></section>
+  </main>
+  <footer><div class="wrap"><strong>Similar Products Finder</strong>
+    <p>Synthetic sales · Inventory examples do not change stock</p>
+    <a href="/docs">API documentation</a>
+  </div></footer>
+
+  <div id="notice" role="status"></div>
+  <aside id="chat" aria-label="Analytics assistant" hidden></aside>
+  <button id="chat-toggle" data-motion="chat" aria-label="Open analytics assistant" aria-expanded="false" aria-controls="chat"></button>
+  <noscript>Enable JavaScript to view customer analytics.</noscript>
+</body>
+</html>

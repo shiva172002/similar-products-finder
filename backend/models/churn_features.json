@@ -1,0 +1,12 @@
+{
+  "days_since_last_order": "Days since last purchase",
+  "customer_tenure_days": "Days since registration",
+  "total_orders": "Purchases in 180 days",
+  "average_order_value": "Mean net order value",
+  "orders_last_30_days": "Purchases in 30 days",
+  "orders_last_60_days": "Purchases in 60 days",
+  "orders_last_90_days": "Purchases in 90 days",
+  "average_days_between_orders": "Mean interval in days",
+  "spending_change_percentage": "Net spending change over two 30-day windows",
+  "refund_ratio": "Share of orders with a refund"
+}

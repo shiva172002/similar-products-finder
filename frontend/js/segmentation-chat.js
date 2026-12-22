@@ -1,4 +1,6 @@
 import { analytics } from "./segmentation-api.js";
+import { forecastReply } from "./forecast-chat.js";
+import { churnReply } from "./churn-chat.js";
 import { escapeHTML as esc, money } from "./components.js";
 import { count, percent } from "./segmentation-views.js";
 
@@ -10,6 +12,10 @@ const links = items => `<div class="customer-reply">${items.join("")}</div>`;
 export async function customerReply(input) {
   const query = input.toLowerCase().replaceAll("-", " ").replace(/\s+/g, " ");
   const id = input.toUpperCase().match(/\bCUST\d{4,}\b/)?.[0];
+  const forecast = await forecastReply(query);
+  if (forecast) return forecast;
+  const churn = await churnReply(query,id);
+  if (churn) return churn;
   if (id) {
     try {
       const c = await analytics.segment(id);

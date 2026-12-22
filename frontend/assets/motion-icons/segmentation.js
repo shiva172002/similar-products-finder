@@ -36,6 +36,47 @@ function draw(canvas, name, time) {
   ctx.rotate(name === "refresh" ? (ease-1)*tau : .06*wave);
   ctx.translate(-12,-12);
   switch (name) {
+    case "forecast":
+      [6,11,8].forEach((h,i)=>stroke([3+i*4,20,3+i*4,20-h*ease]));
+      stroke([3,11,7,6,11,9]);
+      ctx.setLineDash([1.6,2]);
+      stroke([11,9,11+10*ease,9-6*ease]);
+      dot(11+10*ease,9-6*ease,1.5,true);
+      break;
+    case "churn":
+    case "retain": {
+      [[4,8],[8,13],[4,18]].forEach(([x,y])=>dot(x,y,1.65*ease,true));
+      const x = name==="retain" ? 13+6*wave : 10+8*ease;
+      dot(x,10,2,true);
+      ctx.globalAlpha = Math.max(0,time*2-1);
+      if(name==="retain") {
+        ctx.beginPath();ctx.arc(13,12,8,-.3,1.85);ctx.stroke();
+        stroke([14,17,10,20,14,22]);
+      } else {
+        dot(x,10,4.8);stroke([18,17,18,19]);dot(18,22,.95,true);
+      }
+      ctx.globalAlpha=1;
+      break;
+    }
+    case "risk": person(9,8,3); stroke([19,7,19,13]);dot(19,17,1+wave,true);break;
+    case "band0": case "band1": case "band2": case "band3":
+      for(let i=0;i<4;i++){
+        ctx.globalAlpha=i<=Number(name.at(-1))?1:.23;
+        ctx.lineWidth=3;stroke([4+5*i,19,4+5*i,19-(4+i*3.5)*ease]);
+      }break;
+    case "network": case "processing":
+      [5,12,19].forEach(y=>{
+        [8,16].forEach(h=>{ctx.globalAlpha=.45;stroke([4,y,12,h,20,12]);ctx.globalAlpha=1;dot(12,h,1.85,true)});
+        dot(4,y,1.8,true);
+      });
+      dot(4+16*time,12-4*wave,1.75,true);dot(20,12,2.3+wave,true);break;
+    case "training": ctx.beginPath();ctx.arc(12,12,9,-1,4.5*ease);ctx.stroke();stroke([9,8,16,12,9,16,9,8]);break;
+    case "evaluation": dot(12,12,9);stroke([7,12,11,16,17,16-8*ease]);break;
+    case "importance": [16,11,6].forEach((n,i)=>stroke([4,6+i*6,4+n*ease,6+i*6]));break;
+    case "behaviour": stroke([2,13,7,13,10,5+wave,14,19-wave,17,12,22,12]);break;
+    case "analysis": stroke([3,4,3,20,21,20]);stroke([6,15,11,9+wave,15,12,21,5]);break;
+    case "exposure": stroke([5,5,18,5,21,12,18,20,5,20,2,12,5,5]);dot(12,12,3+wave);break;
+    case "download": stroke([4,15,4,20,20,20,20,15]);stroke([12,3,12,14-3*wave]);stroke([8,10-3*wave,12,14-3*wave,16,10-3*wave]);break;
     case "segments":
     case "clusters":
       // A single cloud separates into three local groups.
@@ -139,7 +180,7 @@ export function animateIcons(container) {
       const name = host.dataset.motion;
       function update(now) {
         if (!host.isConnected) return;
-        const duration = ["segments","clusters"].includes(name) ? 1100 : 430;
+        const duration = ["segments","clusters","churn","retain","network","processing"].includes(name) ? 1100 : 430;
         const t = reduced.matches ? 1 : Math.min(1,Math.max(0,(now-start)/duration));
         draw(canvas,name,t);
         if (t<1) frame = requestAnimationFrame(update);

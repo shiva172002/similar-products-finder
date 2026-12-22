@@ -1,0 +1,56 @@
+{
+  "model_version": "1.0",
+  "training_date": "2026-12-18T09:51:15.077301+00:00",
+  "dataset_version": {
+    "customers.csv": "fe2be4f5a4502bcff86840e2399ef45b8e87cc1be7933610357dd0736158aa48",
+    "transactions.csv": "f49849c027000a673c98fcbb5fc24d1f045b7a52594109a0de67e7855d7c5c8f",
+    "products.csv": "a73949daecc453bf32df304b471b7dbaa3c5b2edc4f50a11a37516748a51229c"
+  },
+  "python_version": "3.14.3",
+  "tensorflow_version": "2.22.0",
+  "prediction_horizon_days": 60,
+  "feature_count": 10,
+  "epochs": 49,
+  "best_epoch": 39,
+  "classification_threshold": 0.16983988881111145,
+  "risk_thresholds": [
+    0.3,
+    0.6,
+    0.8
+  ],
+  "training": {
+    "start": "2025-06-15",
+    "end": "2026-03-12",
+    "examples": 13551,
+    "customers": 792,
+    "churned": 2989,
+    "retained": 10562,
+    "rate": 0.22057412737067375
+  },
+  "validation_set": {
+    "start": "2026-05-11",
+    "end": "2026-06-30",
+    "examples": 3542,
+    "customers": 749,
+    "churned": 1075,
+    "retained": 2467,
+    "rate": 0.30350084697910784
+  },
+  "testing": {
+    "start": "2026-08-29",
+    "end": "2026-10-18",
+    "examples": 3448,
+    "customers": 683,
+    "churned": 394,
+    "retained": 3054,
+    "rate": 0.1142691415313225
+  },
+  "unique_customers": 1025,
+  "sha256": {
+    "model.keras": "17dcfd32c04bb344042dbf9b8d8ad5bd2e6cb730b0797a43c528d57708d292bf",
+    "scaler.npz": "1b21e054e7e41660a192b77288aa2d0ee52d53281330204c7fc509fd8d2cd4a6",
+    "features.json": "3b498574c7f56811808f73c430ba06b67bc2201324f9fade460e4b4dc3034f23",
+    "metrics.json": "90ab93708af7b448e863b226a95e7d0264e0a68e1c91bd0bc30664e1d668494a",
+    "training_history.json": "2a9207798b2a5819e969b8513ca0f5f89dc8c07339f5061969a53cb8122a1403"
+  }
+}

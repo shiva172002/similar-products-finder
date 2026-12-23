@@ -1,0 +1,61 @@
+{
+  "model_version": "1.0",
+  "training_date": "2026-12-23T05:34:48.342128+00:00",
+  "dataset": "Synthetic order-linked reviews v1",
+  "tensorflow": "2.22.0",
+  "splits": {
+    "test": {
+      "total": 900,
+      "rating": [
+        114,
+        145,
+        148,
+        237,
+        256
+      ],
+      "sentiment": [
+        259,
+        148,
+        493
+      ]
+    },
+    "train": {
+      "total": 4200,
+      "rating": [
+        535,
+        650,
+        771,
+        1080,
+        1164
+      ],
+      "sentiment": [
+        1185,
+        771,
+        2244
+      ]
+    },
+    "validation": {
+      "total": 900,
+      "rating": [
+        118,
+        150,
+        140,
+        241,
+        251
+      ],
+      "sentiment": [
+        268,
+        140,
+        492
+      ]
+    }
+  },
+  "vocabulary_size": 3753,
+  "sequence_length": 128,
+  "ngrams": 2,
+  "embedding": 128,
+  "architecture": "Embedding 128 \u2192 masked mean \u2192 ReLU 128 / dropout 30% \u2192 ReLU 64 / dropout 20% \u2192 softmax 3 + 5",
+  "parameters": 505672,
+  "epochs": 10,
+  "best_epoch": 5
+}

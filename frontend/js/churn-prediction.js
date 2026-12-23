@@ -175,6 +175,6 @@ document.addEventListener("click",e=>{
   }
 });
 window.addEventListener("hashchange",()=>render());
-initChat({compare:()=>location.href="/?compare=open",customerReply});
+initChat({churn:true,compare:()=>location.href="/?compare=open",customerReply});
 setTheme(document.documentElement.dataset.theme==="dark");
 load();

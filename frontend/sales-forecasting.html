@@ -16,16 +16,18 @@
   <script type="module" src="/js/sales-forecasting.js"></script>
 </head>
 <body class="analytics">
+  <script type="module" src="/js/admin.js"></script>
   <a class="skip" href="#workspace">Skip to analytics</a>
   <header>
     <div class="wrap topbar">
       <a class="logo" href="/"><img src="/assets/logo/logo.svg" alt="" width="30" height="30">Similar<span>Products</span></a>
       <nav id="nav" aria-label="Main navigation">
-        <a href="/">Home</a><a href="/#explore">Explore</a><a href="/?compare=open">Compare</a>
+        <a href="/">Storefront</a>
         <a href="/customer-segmentation">Customer Segmentation</a>
         <a href="/churn-prediction" data-motion="churn">Churn Prediction</a>
         <a href="/sales-forecasting" aria-current="page" data-motion="forecast">Sales Forecasting</a>
-        <a href="/#how">How It Works</a>
+        <a href="/review-analysis" data-motion="reviews">Review Intelligence</a>
+        <form action="/admin/logout" method="post"><button type="submit">Sign out</button></form>
       </nav>
       <div class="utilities">
         <button class="icon-btn mobile" id="search-toggle" data-motion="search" aria-controls="nav-search" aria-expanded="false" aria-label="Search products"></button>
@@ -42,7 +44,7 @@
   <main class="wrap">
     <div class="dash-title">
       <div><h1>Sales Demand Forecasting</h1>
-      <p>Compare recent sales with projected demand to plan your next stock order.</p></div>
+      <p>Compare past sales with expected demand by product or category.</p></div>
       <button class="secondary" data-motion="download" id="export" disabled>Export CSV</button>
     </div>
     <div class="snapshot"><span class="sample">Synthetic sales</span><span id="reference">Loading model…</span></div>

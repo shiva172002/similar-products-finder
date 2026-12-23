@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Forecasting · Similar Products Finder</title>
+  <link rel="icon" href="/assets/icons/mark.svg">
+  <link rel="preload" href="/assets/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/panels.css">
+  <link rel="stylesheet" href="/css/chat.css">
+  <link rel="stylesheet" href="/css/segmentation.css">
+  <link rel="stylesheet" href="/css/review-analysis.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}</script>
+  <script defer src="/assets/vendor/chart.umd.js"></script>
+  <script type="module" src="/js/review-analysis.js"></script>
+</head>
+<body class="analytics">
+  <script type="module" src="/js/admin.js"></script>
+  <a class="skip" href="#workspace">Skip to analytics</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="logo" href="/"><img src="/assets/logo/logo.svg" alt="" width="30" height="30">Similar<span>Products</span></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="/">Storefront</a>
+        <a href="/customer-segmentation">Customer Segmentation</a>
+        <a href="/churn-prediction" data-motion="churn">Churn Prediction</a>
+        <a href="/sales-forecasting" data-motion="forecast">Sales Forecasting</a>
+        <a href="/review-analysis" aria-current="page" data-motion="reviews">Review Intelligence</a>
+        <form action="/admin/logout" method="post"><button type="submit">Sign out</button></form>
+      </nav>
+      <div class="utilities">
+        <button class="icon-btn mobile" id="search-toggle" data-motion="search" aria-controls="nav-search" aria-expanded="false" aria-label="Search reviews"></button>
+        <form class="search" id="nav-search" role="search">
+          <span data-motion="search"></span>
+          <input type="search" aria-label="Search reviews" placeholder="Search reviews..." autocomplete="off" maxlength="80">
+          <kbd>Ctrl K</kbd>
+        </form>
+        <button id="theme" class="icon-btn" data-motion="moon" aria-label="Toggle dark mode"></button>
+        <button id="menu" class="icon-btn mobile" data-motion="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="dash-title">
+      <div><h1>Review Intelligence</h1><p>Explore customer feedback and predict sentiment and star ratings from English reviews.</p></div>
+      <div class="dash-actions"><a class="primary" href="#analyze" data-motion="reviews">Analyze Review</a>
+      <button id="export" class="secondary" data-motion="download">Export CSV</button></div>
+    </div>
+    <div class="snapshot"><span class="sample">Synthetic reviews</span><span id="status">Loading model…</span></div>
+    <nav class="subnav" aria-label="Review tools">
+      <a href="#overview" data-motion="overview">Overview</a>
+      <a href="#analyze" data-motion="reviews">Analyze Review</a>
+      <a href="#batch" data-motion="upload">Batch Analysis</a>
+      <a href="#explore" data-motion="search">Review Explorer</a>
+      <a href="#product" data-motion="orders">Product Insights</a>
+      <a href="#risk" data-motion="risk">Feedback & Risk</a>
+      <a href="#nlp" data-motion="tokens">NLP Insights</a>
+      <a href="#model" data-motion="evaluation">Model Performance</a>
+      <a href="#learn" data-motion="network">How It Works</a>
+      <a href="#demo" data-motion="play">Try Demo</a>
+    </nav>
+    <section id="workspace" aria-label="Review results"></section>
+    <dialog id="inspect"><button class="secondary" id="dismiss">Close</button><div id="report"></div></dialog>
+  </main>
+  <footer><div class="wrap"><strong>Similar Products Finder</strong>
+    <p>English demo · Uploaded reviews are not stored</p>
+    <a href="/docs">API documentation</a>
+  </div></footer>
+
+  <div id="notice" role="status"></div>
+  <aside id="chat" aria-label="Analytics assistant" hidden></aside>
+  <button id="chat-toggle" data-motion="chat" aria-label="Open analytics assistant" aria-expanded="false" aria-controls="chat"></button>
+  <noscript>Enable JavaScript to view customer analytics.</noscript>
+</body>
+</html>

@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from backend.config import DEMO_IDS, HERO_ID
+from backend.tests.admin_client import sign_in
 from backend.main import app, create_app
 
 
@@ -28,9 +29,12 @@ def test_health_and_docs(client: TestClient, products: pd.DataFrame) -> None:
         "dataset_available": True,
         "total_products": len(products),
     }
+    assert client.get("/docs").url.path == "/admin/login"
+    sign_in(client)
     assert client.get("/docs").status_code == 200
     paths = client.get("/openapi.json").json()["paths"]
     assert "/products/{product_id}/similar" in paths
+    client.post("/admin/logout")
 
 
 def test_catalog_summary(client: TestClient, products: pd.DataFrame) -> None:

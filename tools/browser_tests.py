@@ -5,8 +5,9 @@ python tools/browser_tests.py. The application itself does not need Selenium.
 """
 
 import json
+import os
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 from selenium import webdriver
 from selenium.common.exceptions import StaleElementReferenceException
@@ -15,7 +16,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
-URL = "http://127.0.0.1:8000"
+URL = os.getenv("FINDER_TEST_URL", "http://127.0.0.1:8000").rstrip("/")
 SIZES = [
     (1920, 1080),
     (1440, 900),
@@ -29,10 +30,25 @@ SIZES = [
 ]
 
 
+reference = build_opener(HTTPCookieProcessor())
+
+
+def admin_login(driver):
+    password = os.getenv("FINDER_ADMIN_PASSWORD") or "admin"
+    driver.get(URL + "/admin")
+    driver.find_element(By.NAME, "username").send_keys("admin")
+    driver.find_element(By.NAME, "password").send_keys(password, Keys.ENTER)
+    WebDriverWait(driver, 30).until(lambda d: "/customer-segmentation" in d.current_url)
+    payload = json.dumps({"username": "admin", "password": password}).encode()
+    with reference.open(Request(URL + "/admin/login", data=payload,
+                                headers={"Content-Type": "application/json"})) as response:
+        assert json.load(response)["authenticated"]
+
+
 def api(path: str, **params: object) -> dict | list:
     """Fetch the actual reference values rather than embedding sample scores."""
     query = "?" + urlencode(params) if params else ""
-    with urlopen(URL + path + query, timeout=10) as response:
+    with reference.open(URL + path + query, timeout=30) as response:
         return json.load(response)
 
 

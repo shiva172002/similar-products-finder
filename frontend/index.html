@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/panels.css">
   <link rel="stylesheet" href="/css/chat.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}</script>
+  <script type="module" src="/js/admin.js"></script>
   <script type="module" src="/js/app.js"></script>
 </head>
 <body id="home">
@@ -22,10 +23,8 @@
         <a href="#home" aria-current="page">Home</a>
         <a href="#explore">Explore</a>
         <button data-action="compare">Compare <span id="compare-count" hidden></span></button>
-        <a href="/customer-segmentation">Customer Segmentation</a>
-        <a href="/churn-prediction" data-motion="churn">Churn Prediction</a>
-        <a href="/sales-forecasting" data-motion="forecast">Sales Forecasting</a>
         <a href="#how">How It Works</a>
+        <a id="admin-link" href="/admin">Admin login</a>
       </nav>
       <div class="utilities">
         <button class="icon-btn mobile" id="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="nav-search" data-icon="search"></button>
@@ -47,8 +46,8 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap intro">
         <div class="copy">
-          <h1 id="headline">Find more products like the ones you love.</h1>
-          <p>Explore alternatives based on features, price, and brand.</p>
+          <h1 id="headline">Find similar products</h1>
+          <p>Compare matches by category, features, price and brand.</p>
           <form class="search" id="hero-search" role="search" aria-label="Find a product">
             <i data-icon="search"></i>
             <input type="search" aria-label="Search by product, brand, or feature" maxlength="150" autocomplete="off" placeholder="Search by product, brand, or feature...">
@@ -101,7 +100,7 @@
       <div class="section-head">
         <div>
           <h2 id="demo-title">Similarity examples</h2>
-          <p>Select a product to inspect its five closest matches and why they align.</p>
+          <p>Select a product to see its five closest matches.</p>
         </div>
       </div>
       <div id="examples"></div>
@@ -111,7 +110,7 @@
       <div class="how-header">
         <div>
           <h2 id="how-title">How similarity is calculated</h2>
-          <p>Every product is represented as a normalized feature vector across category, text, price, and brand.</p>
+          <p>Higher scores mean closer matches, not a higher chance of purchase.</p>
         </div>
         <div class="how-diagrams" aria-hidden="true">
           <img src="/assets/illustrations/similarity-diagram.svg" alt="" width="240" height="120" loading="lazy">
@@ -121,9 +120,8 @@
       <ol id="workflow"></ol>
       <div class="formula">
         <h3>Cosine similarity = (A · B) / (‖A‖ × ‖B‖)</h3>
-        <p>Consider two simplified vectors: if A = [1, 0] and B = [4, 3], their dot product is 1 × 4 + 0 × 3 = 4.
-        Their lengths are √1 = 1 and √(16 + 9) = 5. Dividing 4 by (1 × 5) gives 0.8, or <strong>80% similarity</strong>.
-        The full catalog uses many more dimensions. A higher score indicates closer attributes—it is a similarity score, not a purchase prediction.</p>
+        <p>For A = [1, 0] and B = [4, 3], the dot product is 4 and their lengths are 1 and 5.
+        So 4 ÷ (1 × 5) = 0.8, or <strong>80% similarity</strong>.</p>
       </div>
     </section>
   </main>
@@ -132,10 +130,9 @@
     <div class="wrap">
       <div>
         <strong>Similar Products Finder</strong>
-        <p>Attribute-based product discovery and comparison.</p>
       </div>
       <p>Sample catalog · Illustrative imagery and INR pricing</p>
-      <a href="/docs">API documentation <i data-icon="external"></i></a>
+      <a class="admin-only" href="/docs">API documentation <i data-icon="external"></i></a>
     </div>
   </footer>
 

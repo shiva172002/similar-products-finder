@@ -5,6 +5,8 @@
   font-display: swap;
 }
 
+html:not([data-admin]) .admin-only { display: none; }
+
 :root {
   --bg: #FFFFFF;
   --surface: #F6F7F5;

@@ -135,7 +135,8 @@ export function detail(p) {
       <div class="meta"><b class="price">${money(p.price)}</b>${stock(p)}</div>
       <p>${esc(p.description)}</p>
         <dl class="specs">${specs.join("")}</dl>
-        <a href="/sales-forecasting?product_id=${p.product_id}" style="color:var(--accent)">View sales forecast →</a>
+        <a class="admin-only" href="/sales-forecasting?product_id=${p.product_id}" style="color:var(--accent)">View sales forecast →</a>
+      <details data-feedback="${p.product_id}"><summary>Customer Reviews &amp; Sentiment</summary><section>Loading…</section></details>
       <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       ${topCount(5)}
       <button class="primary" data-similar="${p.product_id}">${icon("similar")} Find Similar Products</button>
@@ -146,7 +147,7 @@ export function results({ selected_product: p, recommendations }, n) {
   return `<div class="source" data-source="${p.product_id}">${photo(p)}
       <div><small>Selected product</small><h3>${esc(p.product_name)}</h3>${money(p.price)}</div>${topCount(n)}
     </div>
-    <p>Ranked by similarity to your selected product across category, text, price, and brand. Compare any match to inspect the score breakdown.</p>
+    <p>Closest matches first. Select Compare to see how each attribute affects the score.</p>
     <div class="cards">${recommendations.map((item, i) => card(item, p.product_id, i+1)).join("") || "<p>No other products available.</p>"}</div>`;
 }
 
@@ -167,11 +168,11 @@ export function workflow() {
     ["box","Product dataset","A CSV row stores one product, its description, price, brand and specifications."],
     ["filter","Data preprocessing","Pandas removes duplicates and cleans terms so “Over-ear” and “over ear” match."],
     ["rupee","Feature engineering","Scale the price and spread it over nearby price bands. Close prices overlap."],
-    ["grid","One-hot encoding and TF-IDF","Mark the category and brand with ones. Give distinctive words more weight than common ones."],
+    ["grid","One-hot encoding and TF-IDF","Encode category and brand as binary flags. Give distinctive words more weight."],
     ["list","Feature vector creation","Normalize the four groups, scale each by the square root of its weight and join them into one row."],
-    ["compare","Cosine similarity","Compare the direction of that row with every other row using the formula below."],
+    ["compare","Cosine similarity","Compare the direction of each product vector with the selected one."],
     ["filter","Ranking","Remove the selected product, then sort by score. The lower product ID wins a tie."],
-    ["similar","Top N similar products","Choose Top 5 to see the five closest matches, including shared features and price differences."],
+    ["similar","Top N similar products","Top matches show shared features and price differences."],
   ];
   return steps.map(([shape,title,body]) => `<li><i>${icon(shape)}</i><h3>${title}</h3><p>${body}</p></li>`).join("");
 }

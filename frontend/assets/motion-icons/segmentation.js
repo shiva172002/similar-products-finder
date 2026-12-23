@@ -36,6 +36,21 @@ function draw(canvas, name, time) {
   ctx.rotate(name === "refresh" ? (ease-1)*tau : .06*wave);
   ctx.translate(-12,-12);
   switch (name) {
+    case "reviews":
+      stroke([4,2,17,2,20,5,20,21,4,21,4,2]);
+      [7,11,15].forEach((y,i)=>stroke([7,y,7+(i===2?4:9)*ease,y]));
+      ctx.globalAlpha=.25;ctx.fillRect(6,9,10*ease,4);ctx.globalAlpha=1;
+      if(time<.9)stroke([2,3+18*time,22,3+18*time]);
+      dot(17,17,2.5*ease,true);break;
+    case "Positive": case "Negative": case "Neutral":
+      dot(12,12,9);dot(9,10,1,true);dot(15,10,1,true);
+      ctx.beginPath();ctx.moveTo(8,15);
+      ctx.quadraticCurveTo(12,15+ease*(name==="Positive"?5:name==="Negative"?-5:0),16,15);
+      ctx.stroke();break;
+    case "tokens":
+      [3,10,17].forEach((x,i)=>ctx.strokeRect(x,6+wave*i,4,12));break;
+    case "upload":
+      stroke([4,16,4,21,20,21,20,16]);stroke([12,15,12,4+wave,7,9+wave,12,4+wave,17,9+wave]);break;
     case "forecast":
       [6,11,8].forEach((h,i)=>stroke([3+i*4,20,3+i*4,20-h*ease]));
       stroke([3,11,7,6,11,9]);

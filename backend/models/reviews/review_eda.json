@@ -1,0 +1,657 @@
+{
+  "rows": 6000,
+  "missing": 0,
+  "invalid_ratings": 0,
+  "duplicates": 0,
+  "removed": 0,
+  "unique_words": 329,
+  "common_words": [
+    [
+      "the",
+      7212
+    ],
+    [
+      "i",
+      3427
+    ],
+    [
+      "is",
+      2768
+    ],
+    [
+      "my",
+      2671
+    ],
+    [
+      "it",
+      2467
+    ],
+    [
+      "and",
+      2170
+    ],
+    [
+      "for",
+      1701
+    ],
+    [
+      "was",
+      1586
+    ],
+    [
+      "good",
+      1514
+    ],
+    [
+      "this",
+      1438
+    ],
+    [
+      "as",
+      1367
+    ],
+    [
+      "price",
+      1349
+    ],
+    [
+      "after",
+      1200
+    ],
+    [
+      "seems",
+      1200
+    ],
+    [
+      "with",
+      1115
+    ],
+    [
+      "use",
+      1036
+    ],
+    [
+      "support",
+      976
+    ],
+    [
+      "days",
+      967
+    ],
+    [
+      "quality",
+      930
+    ],
+    [
+      "worth",
+      889
+    ],
+    [
+      "purchase",
+      871
+    ],
+    [
+      "bad",
+      842
+    ],
+    [
+      "packaging",
+      832
+    ],
+    [
+      "customer",
+      828
+    ],
+    [
+      "delivery",
+      771
+    ]
+  ],
+  "min_words": 4,
+  "max_words": 26,
+  "average_words": 14.082,
+  "average_rating": 3.4035,
+  "short": 0,
+  "long": 0,
+  "customers": 1074,
+  "products": 150,
+  "months": {
+    "2026-12": 425,
+    "2026-11": 377,
+    "2026-09": 329,
+    "2026-01": 325,
+    "2026-05": 322,
+    "2026-03": 321,
+    "2026-04": 307,
+    "2026-10": 305,
+    "2026-08": 299,
+    "2026-07": 298,
+    "2025-12": 297,
+    "2026-02": 296,
+    "2025-11": 287,
+    "2025-10": 274,
+    "2026-06": 273,
+    "2025-08": 261,
+    "2025-09": 259,
+    "2025-07": 194,
+    "2025-06": 177,
+    "2025-05": 149,
+    "2025-04": 104,
+    "2025-03": 60,
+    "2025-02": 44,
+    "2025-01": 17
+  },
+  "product_name": {
+    "Uniqlo Striped Crew Neck T-Shirt": 205,
+    "Uniqlo U Crew Neck T-Shirt": 187,
+    "Levi's Graphic Crew T-Shirt": 175,
+    "Prestige Stainless Steel Kettle": 170,
+    "Biba Printed Straight Kurta": 141,
+    "Fire-Boltt Phoenix": 128,
+    "boAt Rockerz 450": 124,
+    "Razer DeathAdder Essential": 120,
+    "H&M Rib Knit Cardigan": 112,
+    "Fabindia Cotton Straight Kurta": 111,
+    "Puma Essentials Joggers": 109,
+    "U.S. Polo Assn. Slim Piqu\u00e9 Polo": 108,
+    "boAt Wave Call": 106,
+    "H&M Sleeveless A-Line Dress": 105,
+    "H&M Tailored Ankle Trousers": 104,
+    "Braun MultiQuick 1 Hand Blender": 97,
+    "Allen Solly Stretch Chinos": 95,
+    "Prestige Sandwich Grill": 94,
+    "Bajaj ATX 4 Pop-Up Toaster": 93,
+    "Logitech G304 Lightspeed": 91,
+    "W Embroidered Flared Kurta": 91,
+    "Vero Moda Puff Sleeve Blouse": 88,
+    "Levi's Checked Flannel Shirt": 86,
+    "Havells Aqua Plus Glass Kettle": 83,
+    "H&M Relaxed Cargo Pants": 82,
+    "Arrow Oxford Button-Down Shirt": 79,
+    "8BitDo Ultimate 2C Wireless Controller": 77,
+    "Mango Linen Button-Up Shirt": 74,
+    "Adidas Essentials Zip Hoodie": 74,
+    "Mango High Rise Wide Jeans": 71,
+    "Redragon Fizz K617 Keyboard": 69,
+    "Logitech G502 HERO": 68,
+    "Vero Moda Wrap Midi Dress": 67,
+    "Nike Club Fleece Hoodie": 63,
+    "Mango Floral Midi Dress": 62,
+    "Tommy Hilfiger Classic Piqu\u00e9 Polo": 60,
+    "Levi's Denim Shirt Dress": 60,
+    "Linen Club Classic Linen Shirt": 59,
+    "Nike One High Rise Leggings": 59,
+    "Levi's 511 Slim Jeans": 59,
+    "H&M Lightweight Bomber Jacket": 59,
+    "Adidas Runfalcon 3.0": 57,
+    "Razer BlackShark V2 X": 57,
+    "Noise ColorFit Pro 5": 56,
+    "Glorious Model O": 55,
+    "Philips Daily Collection Coffee Maker": 53,
+    "Logitech G435 Lightspeed": 52,
+    "Razer Goliathus Extended Chroma": 50,
+    "Razer Huntsman Mini": 41,
+    "Xiaomi Smart Air Fryer": 41,
+    "Skechers Go Walk Flex": 39,
+    "Microsoft Xbox Wireless Controller": 38,
+    "Levi's Original Trucker Jacket": 38,
+    "Philips Viva Collection Blender": 36,
+    "Sony DualSense Wireless Controller": 35,
+    "Philips Essential Air Fryer": 35,
+    "Samsung Solo Microwave Oven": 35,
+    "NutriBullet Pro 900 Blender": 35,
+    "OnePlus Buds 3": 35,
+    "Sony WH-CH720N": 34,
+    "JBL Tune 770NC": 34,
+    "Reebok Club C 85": 32,
+    "HyperX Cloud II": 30,
+    "Preethi Zodiac Mixer Grinder": 29,
+    "HyperX Alloy Origins Keyboard": 29,
+    "Fujifilm Instax Mini 12": 28,
+    "Levi's Trucker Denim Jacket": 28,
+    "JBL Live 660NC": 27,
+    "Nike Air Force 1 '07": 25,
+    "ASICS Gel-Kayano 30": 24,
+    "Xiaomi Smart Air Purifier 4": 24,
+    "Nike Air Max 90": 23,
+    "LG Convection Microwave Oven": 23,
+    "Nothing Ear (a)": 23,
+    "Puma Suede Classic": 23,
+    "New Balance 574": 22,
+    "Apple Watch Series 9": 21,
+    "Marshall Major IV": 21,
+    "OnePlus Watch 2": 20,
+    "Amazfit GTR 4": 20,
+    "Nike Pegasus 40": 20,
+    "Puma Velocity Nitro 3": 18,
+    "Sony WH-1000XM5": 18,
+    "Amazfit GTS 4": 17,
+    "Adidas Samba OG": 16,
+    "Audio-Technica ATH-M50x": 16,
+    "Garmin Forerunner 255": 16,
+    "Motorola Edge 50 Pro": 15,
+    "DJI Osmo Action 4": 15,
+    "Redmi Note 13 Pro": 15,
+    "Fitbit Versa 4": 15,
+    "Nike Air Max 270": 14,
+    "Logitech G29 Driving Force": 14,
+    "Apple Watch SE": 14,
+    "Nothing Phone (2a)": 14,
+    "Apple AirPods Max": 13,
+    "Sennheiser Momentum 4": 13,
+    "realme 12 Pro+": 13,
+    "Adidas Ultraboost Light": 13,
+    "ASUS Zenbook 14 OLED": 13,
+    "Apple AirPods Pro 2": 13,
+    "Canon EOS R10": 12,
+    "Samsung Galaxy Watch6 Classic": 12,
+    "New Balance Fresh Foam X 1080 v13": 12,
+    "Google Pixel Watch 2": 12,
+    "ASICS Gel-Nimbus 26": 11,
+    "Fujifilm Instax Mini Evo": 11,
+    "GoPro HERO12 Black": 11,
+    "Samsung Galaxy A55": 11,
+    "OnePlus Nord CE4": 11,
+    "Samsung Galaxy Watch5 Pro": 10,
+    "De'Longhi Dedica Espresso Maker": 10,
+    "Sony WH-1000XM4": 10,
+    "Garmin Venu 3": 10,
+    "Apple iPhone 15": 9,
+    "HP Pavilion Plus 14": 9,
+    "Samsung Galaxy Watch6": 9,
+    "Samsung Galaxy S23": 9,
+    "HP ProBook 440 G10": 9,
+    "Sony WF-1000XM5": 9,
+    "Canon EOS R50": 9,
+    "Acer Swift Go 14": 9,
+    "Sony Alpha a7 III": 8,
+    "Lenovo ThinkPad E14 Gen 5": 8,
+    "Google Pixel 8a": 8,
+    "Dell Inspiron 15": 8,
+    "Sony ZV-E10": 8,
+    "OnePlus 12": 7,
+    "Apple iPhone 14": 7,
+    "Lenovo IdeaPad Slim 5": 7,
+    "Acer Nitro V 15": 7,
+    "Google Pixel 8": 7,
+    "Lenovo ThinkPad T14 Gen 4": 7,
+    "Nikon Z50": 7,
+    "HP Victus 16": 7,
+    "Bose QuietComfort Ultra": 7,
+    "Fujifilm X-T30 II": 7,
+    "Canon EOS R8": 6,
+    "Apple MacBook Air M2": 6,
+    "Apple iPhone 15 Plus": 6,
+    "Nikon D7500": 5,
+    "Lenovo LOQ 15": 5,
+    "Sony Alpha a6400": 5,
+    "Samsung Galaxy S24": 5,
+    "Dell Latitude 5440": 5,
+    "ASUS TUF Gaming F15": 5,
+    "Nikon Z5": 5,
+    "Apple MacBook Air M3": 5,
+    "Xiaomi 14": 5,
+    "Canon EOS 1500D": 4
+  },
+  "category": {
+    "Women's Fashion": 1388,
+    "Men's Fashion": 1323,
+    "Home Appliances": 858,
+    "Gaming Accessories": 826,
+    "Smartwatches": 466,
+    "Headphones": 397,
+    "Shoes": 349,
+    "Smartphones": 142,
+    "Cameras": 141,
+    "Laptops": 110
+  },
+  "brand": {
+    "H&M": 462,
+    "Levi's": 446,
+    "Uniqlo": 392,
+    "Razer": 268,
+    "Prestige": 264,
+    "boAt": 230,
+    "Logitech": 225,
+    "Mango": 207,
+    "Nike": 204,
+    "Adidas": 160,
+    "Vero Moda": 155,
+    "Puma": 150,
+    "Biba": 141,
+    "Fire-Boltt": 128,
+    "Sony": 127,
+    "Philips": 124,
+    "Fabindia": 111,
+    "U.S. Polo Assn.": 108,
+    "Braun": 97,
+    "Allen Solly": 95,
+    "Apple": 94,
+    "Bajaj": 93,
+    "Samsung": 91,
+    "W": 91,
+    "Havells": 83,
+    "Arrow": 79,
+    "8BitDo": 77,
+    "OnePlus": 73,
+    "Xiaomi": 70,
+    "Redragon": 69,
+    "JBL": 61,
+    "Tommy Hilfiger": 60,
+    "Linen Club": 59,
+    "HyperX": 59,
+    "Noise": 56,
+    "Glorious": 55,
+    "Fujifilm": 46,
+    "Skechers": 39,
+    "Microsoft": 38,
+    "Nothing": 37,
+    "Amazfit": 37,
+    "ASICS": 35,
+    "NutriBullet": 35,
+    "New Balance": 34,
+    "Reebok": 32,
+    "Canon": 31,
+    "Preethi": 29,
+    "Lenovo": 27,
+    "Google": 27,
+    "Garmin": 26,
+    "HP": 25,
+    "LG": 23,
+    "Marshall": 21,
+    "ASUS": 18,
+    "Nikon": 17,
+    "Audio-Technica": 16,
+    "Acer": 16,
+    "Motorola": 15,
+    "DJI": 15,
+    "Redmi": 15,
+    "Fitbit": 15,
+    "Sennheiser": 13,
+    "realme": 13,
+    "Dell": 13,
+    "GoPro": 11,
+    "De'Longhi": 10,
+    "Bose": 7
+  },
+  "template_id": {
+    "0": 300,
+    "1": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300,
+    "5": 300,
+    "6": 300,
+    "7": 300,
+    "8": 300,
+    "9": 300,
+    "10": 300,
+    "11": 300,
+    "12": 300,
+    "13": 300,
+    "14": 300,
+    "15": 300,
+    "16": 300,
+    "17": 300,
+    "18": 300,
+    "19": 300
+  },
+  "sentiment_label": {
+    "Positive": 3229,
+    "Negative": 1712,
+    "Neutral": 1059
+  },
+  "actual_rating": {
+    "5": 1671,
+    "4": 1558,
+    "3": 1059,
+    "2": 945,
+    "1": 767
+  },
+  "Negative": [
+    [
+      "the price",
+      422
+    ],
+    [
+      "and the",
+      311
+    ],
+    [
+      "it is",
+      266
+    ],
+    [
+      "customer support",
+      242
+    ],
+    [
+      "worth the",
+      227
+    ],
+    [
+      "for the",
+      179
+    ],
+    [
+      "for my",
+      173
+    ],
+    [
+      "use the",
+      170
+    ],
+    [
+      "the customer",
+      166
+    ],
+    [
+      "the packaging",
+      162
+    ],
+    [
+      "on the",
+      161
+    ],
+    [
+      "a letdown",
+      154
+    ],
+    [
+      "quite weak",
+      151
+    ],
+    [
+      "below average",
+      147
+    ],
+    [
+      "the quality",
+      145
+    ],
+    [
+      "i am",
+      143
+    ],
+    [
+      "am disappointed",
+      143
+    ],
+    [
+      "i expected",
+      141
+    ],
+    [
+      "expected better",
+      141
+    ],
+    [
+      "i cannot",
+      140
+    ]
+  ],
+  "Neutral": [
+    [
+      "as expected",
+      305
+    ],
+    [
+      "works as",
+      283
+    ],
+    [
+      "and the",
+      205
+    ],
+    [
+      "the price",
+      183
+    ],
+    [
+      "nothing special",
+      182
+    ],
+    [
+      "some room",
+      172
+    ],
+    [
+      "room for",
+      172
+    ],
+    [
+      "for improvement",
+      172
+    ],
+    [
+      "nothing impressive",
+      157
+    ],
+    [
+      "i have",
+      155
+    ],
+    [
+      "have mixed",
+      155
+    ],
+    [
+      "mixed feelings",
+      155
+    ],
+    [
+      "customer support",
+      150
+    ],
+    [
+      "just decent",
+      149
+    ],
+    [
+      "neither good",
+      145
+    ],
+    [
+      "good nor",
+      145
+    ],
+    [
+      "nor bad",
+      145
+    ],
+    [
+      "it does",
+      144
+    ],
+    [
+      "does the",
+      144
+    ],
+    [
+      "the job",
+      144
+    ]
+  ],
+  "Positive": [
+    [
+      "and the",
+      586
+    ],
+    [
+      "it is",
+      497
+    ],
+    [
+      "the price",
+      447
+    ],
+    [
+      "customer support",
+      436
+    ],
+    [
+      "with my",
+      372
+    ],
+    [
+      "worth the",
+      349
+    ],
+    [
+      "on the",
+      342
+    ],
+    [
+      "use the",
+      331
+    ],
+    [
+      "for the",
+      330
+    ],
+    [
+      "for my",
+      318
+    ],
+    [
+      "the packaging",
+      302
+    ],
+    [
+      "the customer",
+      295
+    ],
+    [
+      "absolutely brilliant",
+      276
+    ],
+    [
+      "the quality",
+      266
+    ],
+    [
+      "the delivery",
+      266
+    ],
+    [
+      "better than",
+      254
+    ],
+    [
+      "than expected",
+      254
+    ],
+    [
+      "definitely worth",
+      250
+    ],
+    [
+      "worth every",
+      250
+    ],
+    [
+      "every rupee",
+      250
+    ]
+  ]
+}

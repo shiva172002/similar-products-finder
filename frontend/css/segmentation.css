@@ -1,5 +1,11 @@
 /* Share typography, controls, spacing and theme variables with the catalog. */
 .analytics { --gap: 20px; --pad: 23px; --dim: color-mix(in srgb,var(--secondary) 90%,var(--ink)) }
+@media(min-width:1321px) {
+  .analytics #nav { gap:12px }
+  .analytics #nav > * { font-size:12px }
+  .analytics .topbar #nav-search { width:155px }
+  .analytics #nav-search kbd { display:none }
+}
 .analytics main { padding: 35px 0 56px; min-height: calc(100vh - 200px) }
 .analytics [data-motion] { flex-shrink: 0 }
 .motion { display: block; flex: none; width: 18px; height: 18px; pointer-events: none }
@@ -125,6 +131,9 @@ button.kpi:focus-visible { outline-offset: -3px }
 .model-values { gap:10px 32px; flex-wrap:wrap; margin:12px 0; color:var(--dim) }
 .model-values b { font-weight:600; color:var(--ink); font-size:18px; padding-left:5px }
 .steps { margin-top:18px }
+.more-info { margin-top: 12px }
+.more-info summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px }
+.more-info[open] summary { margin-bottom: 10px }
 .steps details { border-top:1px solid var(--line) }
 .steps summary { cursor:pointer; font-size:14px; font-weight:520; padding:14px 0; list-style:none }
 .steps summary::after { content:"+"; font-size:18px; margin-left:auto }

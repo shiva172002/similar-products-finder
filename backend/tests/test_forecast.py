@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
+from backend.tests.admin_client import sign_in
 from backend.main import create_app
 from backend.routes.forecast import ForecastService
 from backend.services.forecast_features import inputs, panel, periods, targets, windows
@@ -61,6 +62,7 @@ def test_zero_policy():
 @pytest.fixture(scope="module")
 def api():
     with TestClient(create_app()) as c:
+        sign_in(c)
         yield c
 
 
@@ -140,6 +142,7 @@ def test_holdout(api):
 
 def test_unavailable(tmp_path):
     with TestClient(create_app()) as c:
+        sign_in(c)
         c.app.state.forecast = ForecastService(tmp_path)
         assert c.get("/forecast/summary").status_code == 503
         assert (

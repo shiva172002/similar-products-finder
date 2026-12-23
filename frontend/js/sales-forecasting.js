@@ -36,7 +36,7 @@ function plot(r){
 
 function examples(){
   const demos=summary.products.filter(p=>demoIds.includes(p.product_id));
-  return `<section>${heading("Try a product",'<span class="unit">Previous vs next '+summary.horizon_days+' days</span>')}
+  return `<section>${heading("Product examples",'<span class="unit">Previous vs next '+summary.horizon_days+' days</span>')}
     <div class="three">${demos.map(p=>`<button class="box sample-product" data-product="${p.product_id}">
       <img alt="" src="${esc(p.image_url)}"><span><strong>${esc(p.product_name)}</strong><small>${count(p.previous)} → ${units(p.predicted)}</small></span>
     </button>`).join("")}</div></section>`;
@@ -45,7 +45,7 @@ function examples(){
 function inventory(r){
   const fields=[["stock","On hand",0,0],["reserve","Safety stock",0,0],["lead","Lead time (days)",Math.min(5,r.horizon_days),1]];
   return `<section class="box padded">${heading("Inventory simulator")}
-    <p>Enter hypothetical quantities. This calculator assumes no incoming stock and makes no changes to inventory.</p>
+    <p>Simulation only. Assumes no incoming stock.</p>
     <form id="inventory">${fields.map(([id,label,v,min])=>`<label>${label}<input id="${id}" type="number" required min="${min}" max="${id==="lead"?r.horizon_days:10000000}" value="${v}"></label>`).join("")}</form>
     <p id="plan" role="status"></p></section>`;
 }
@@ -76,7 +76,7 @@ function result(r){
     <div class="chart-controls"><p>${r.errors?"Backtest":"Forecast"} · ${date(r.forecast_start_date)} – ${date(r.forecast_end_date)}</p>
     <select id="range" aria-label="History range">${[30,60,90].map(n=>`<option value="${n}">Last ${n} days</option>`).join("")}</select></div>
     ${chart("sales","Daily sales history and predicted units")}
-    <p class="unit">Dashed estimates start after ${date(r.forecast_reference_date)}. ${r.errors?"Held-out sales were hidden from the model at this date.":"Change compares equal periods. Forecasts are estimates."}</p>
+    <p class="unit">${r.errors?"The model had no access to sales after "+date(r.forecast_reference_date)+".":"The dashed line shows estimated sales. Change compares equal periods."}</p>
     </section>`+(view()==="inventory"?inventory(r):view()==="forecast"?examples():"")+
     `<section class="box">${heading("Daily forecast",`<span class="unit">${units(r.total_predicted_quantity)} total</span>`)}
      ${table(["Date","Day","Forecast units","Cumulative units",...(r.errors?["Actual units","Actual − forecast"]:[])],
@@ -92,7 +92,8 @@ function performance(m){
   return `<section class="box padded">${heading("LSTM · "+h+"-day evaluation")}
     <p>Five forecasts on synthetic sales from ${date(m.testing.first_target)} through ${date(m.testing.last_target)}. Each uses the first ${h} days of a separate 30-day block.</p>
     <p>${count(m.training.sequences)} training sequences · ${m.features.length} features · ${m.lookback} steps · Best epoch ${m.best_epoch} of ${m.history.loss.length}.</p>
-    <p>MAE measures average absolute error in daily units. RMSE penalises large misses. MAPE skips days with zero actual sales. WAPE divides total absolute error by total sales. Positive bias means overestimation.</p></section>
+    <details class="more-info"><summary>How to read the metrics</summary>
+      <p>MAE is the average absolute daily error in units. RMSE gives more weight to large errors. MAPE averages absolute percentage errors, skipping zero sales. WAPE divides total absolute error by total sales. Positive bias means overestimation.</p></details></section>
     ${comparison("product")}${comparison("category")}
     <section class="box padded">${heading("Mean squared error by epoch")}${chart("loss","Training and validation loss")}
     <p class="unit">Loss uses scaled quantities. Evaluation tables use original units.</p></section>`;

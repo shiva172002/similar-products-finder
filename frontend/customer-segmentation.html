@@ -15,16 +15,18 @@
   <script type="module" src="/js/segmentation.js"></script>
 </head>
 <body class="analytics">
+  <script type="module" src="/js/admin.js"></script>
   <a class="skip" href="#workspace">Skip to analytics</a>
   <header>
     <div class="wrap topbar">
       <a class="logo" href="/"><img src="/assets/logo/logo.svg" alt="" width="30" height="30">Similar<span>Products</span></a>
       <nav id="nav" aria-label="Main navigation">
-        <a href="/">Home</a><a href="/#explore">Explore</a><a href="/?compare=open">Compare</a>
+        <a href="/">Storefront</a>
         <a href="/customer-segmentation" aria-current="page">Customer Segmentation</a>
         <a href="/churn-prediction" data-motion="churn">Churn Prediction</a>
         <a href="/sales-forecasting" data-motion="forecast">Sales Forecasting</a>
-        <a href="/#how">How It Works</a>
+        <a href="/review-analysis" data-motion="reviews">Review Intelligence</a>
+        <form action="/admin/logout" method="post"><button type="submit">Sign out</button></form>
       </nav>
       <div class="utilities">
         <button class="icon-btn mobile" id="search-toggle" data-motion="search" aria-controls="nav-search" aria-expanded="false" aria-label="Search customers"></button>
@@ -42,7 +44,7 @@
     <div class="dash-title">
       <div>
         <h1>Customer Segmentation</h1>
-        <p>Understand customer behaviour through RFM analysis and machine learning.</p>
+        <p>Group buyers by how recently, how often and how much they spent.</p>
       </div>
       <div class="dash-actions">
         <button id="refresh" class="secondary" data-motion="refresh">Refresh analytics</button>

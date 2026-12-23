@@ -4,11 +4,70 @@
 
 [Run on Windows](#run-on-windows) · [Try the demos](#three-live-demos) · [Understand the math](#how-the-model-works) · [Explore the API](#api-reference) · [Run tests](#testing)
 
+## Storefront and admin access
+
+[Shoppers](http://127.0.0.1:8000/) can search, compare and find similar products without signing in.
+
+Choose [Admin login](http://127.0.0.1:8000/admin) and enter ID `admin` and password `admin` for the local demo. Customer Segmentation opens first. Use the navigation for Churn Prediction, Sales Forecasting, Review Intelligence or **Sign out**. On small screens open the menu first.
+
+Admin access covers analytics pages, APIs, exports, extended health checks and API documentation. Sessions expire after one hour or a server restart. Use one local server process. Keep this demo on loopback with synthetic data. Set `FINDER_ADMIN_PASSWORD` before starting the server to override the public demo password.
+
+For the analytics examples, create a session in the same PowerShell terminal after starting the server.
+
+```powershell
+$password = if ($env:FINDER_ADMIN_PASSWORD) { $env:FINDER_ADMIN_PASSWORD } else { 'admin' }
+$body = @{ username = 'admin'; password = $password } | ConvertTo-Json
+Invoke-RestMethod 'http://127.0.0.1:8000/admin/login' -Method Post -Body $body -ContentType 'application/json' -SessionVariable adminSession
+```
+
 The same server now includes **[Customer Segmentation](#customer-segmentation)**. Explore synthetic purchase histories, explain a customer's RFM scores and see why K-Means grouped them with other buyers.
 
 [Open the local dashboard](http://127.0.0.1:8000/customer-segmentation) · [Three customer demos](#three-customer-demos) · [Customer API](#customer-analytics-api) · [RFM and K-Means math](docs/RFM_ANALYSIS.md) · [Segment definitions](docs/SEGMENT_DEFINITIONS.md)
 
 ![Similarity AI product search and live recommendation preview](docs/storefront.png)
+
+## Review Intelligence · sentiment and star prediction
+
+[Open Review Intelligence](http://127.0.0.1:8000/review-analysis) · [Six demos](http://127.0.0.1:8000/review-analysis#demo) · [Summary](http://127.0.0.1:8000/reviews/summary) · [Model metrics](http://127.0.0.1:8000/reviews/model-metrics) · [Swagger](http://127.0.0.1:8000/docs)
+
+Use the admin login above. This fifth module shares the FastAPI process with recommendations, segmentation, churn and demand forecasting. Shoppers see aggregated feedback and better-rated alternatives in product details. Raw reviews, exports and customer analytics require an admin session.
+
+The supplied model is ready for inference. The 6,000 synthetic English reviews are linked to completed purchases. Shared generator vocabulary makes the perfect synthetic test scores optimistic. Try the mixed and sarcastic reviews to see the limitations.
+
+Read [the walkthrough and API](docs/REVIEW_SENTIMENT_ANALYSIS.md), [preprocessing](docs/NLP_PREPROCESSING.md), [architecture](docs/REVIEW_MODEL_ARCHITECTURE.md) and [evaluation](docs/REVIEW_MODEL_EVALUATION.md).
+
+### Windows and VS Code
+
+Use PowerShell in the repository root. The existing environment needs no additional packages. Only for a fresh environment, install the listed dependencies with `python -m pip install -r requirements.txt`.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -c "import tensorflow as tf; print(tf.__version__)"
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Open [the storefront](http://127.0.0.1:8000/), [the review dashboard](http://127.0.0.1:8000/review-analysis) or [Swagger](http://127.0.0.1:8000/docs) in your browser. Use [health](http://127.0.0.1:8000/health?include_reviews=true) after login to check the review artifacts.
+
+### Reproduce the review model
+
+Generation and training replace only the review sample and its artifacts. Run them with the server stopped if you want to rebuild that bundle. The optional BiLSTM benchmark adds a comparison to the report. Evaluation and tests also work with the supplied model.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m tools.generate_reviews
+python -m backend.training.train_review_model
+python -m backend.training.compare_review_lstm
+python -m backend.training.evaluate_review_model
+python -m pytest -q
+```
+
+After restarting the server, run the browser checks with the installed Selenium, Chrome and compatible local driver.
+
+```powershell
+$env:SE_OFFLINE = 'true'
+$env:SE_AVOID_STATS = 'true'
+python tools/review_browser_tests.py
+```
 
 ## Project 3 · Sales demand forecasting
 
@@ -25,8 +84,8 @@ From the repository root, use the existing environment and start the shared serv
 Open the dashboard and try the Apple iPhone 15, Sony WH-1000XM5 or Nike Air Max 270 cards. Compare recent sales with the dashed forecast, then switch to Backtest for held-out outcomes. The stock calculator uses hypothetical inputs.
 
 ```powershell
-Invoke-RestMethod 'http://127.0.0.1:8000/forecast' -Method Post -ContentType 'application/json' -Body '{"product_id":1,"horizon_days":7}'
-Invoke-RestMethod 'http://127.0.0.1:8000/forecast' -Method Post -ContentType 'application/json' -Body '{"category":"Shoes","horizon_days":30}'
+Invoke-RestMethod -WebSession $adminSession 'http://127.0.0.1:8000/forecast' -Method Post -ContentType 'application/json' -Body '{"product_id":1,"horizon_days":7}'
+Invoke-RestMethod -WebSession $adminSession 'http://127.0.0.1:8000/forecast' -Method Post -ContentType 'application/json' -Body '{"category":"Shoes","horizon_days":30}'
 .\.venv\Scripts\python.exe -m backend.training.evaluate_forecast_model
 ```
 
@@ -59,10 +118,10 @@ If script activation is disabled use `.venv\Scripts\python.exe` in place of `pyt
 Start-Process 'http://127.0.0.1:8000/'
 Start-Process 'http://127.0.0.1:8000/churn-prediction'
 Start-Process 'http://127.0.0.1:8000/docs'
-Invoke-RestMethod 'http://127.0.0.1:8000/health?include_segmentation=true&include_churn=true'
-Invoke-RestMethod 'http://127.0.0.1:8000/churn/summary'
-Invoke-RestMethod 'http://127.0.0.1:8000/churn/model-metrics'
-Invoke-RestMethod 'http://127.0.0.1:8000/churn/predict' -Method Post -ContentType 'application/json' -Body '{"customer_id":"CUST0525"}'
+Invoke-RestMethod -WebSession $adminSession 'http://127.0.0.1:8000/health?include_segmentation=true&include_churn=true'
+Invoke-RestMethod -WebSession $adminSession 'http://127.0.0.1:8000/churn/summary'
+Invoke-RestMethod -WebSession $adminSession 'http://127.0.0.1:8000/churn/model-metrics'
+Invoke-RestMethod -WebSession $adminSession 'http://127.0.0.1:8000/churn/predict' -Method Post -ContentType 'application/json' -Body '{"customer_id":"CUST0525"}'
 python -m pytest -q
 python -m pip install selenium
 python tools/browser_tests.py
@@ -83,7 +142,7 @@ python -m backend.training.evaluate_churn_model
 .\run.bat
 ```
 
-Set `HORIZON` to 60 or 90 in `backend/churn_config.py` before training. `THRESHOLD = None` selects validation F1, or supply a fixed decimal cutoff before training. `BANDS` sets display thresholds separately. Keep each generated bundle together. Restart after replacing artifacts. For HTTP 503 check the extended health endpoint, verify dependencies, restore matching files or retrain. Only use trusted local bundles. There is no authentication. Use synthetic records and keep the demo on loopback.
+Set `HORIZON` to 60 or 90 in `backend/churn_config.py` before training. `THRESHOLD = None` selects validation F1, or supply a fixed decimal cutoff before training. `BANDS` sets display thresholds separately. Keep each generated bundle together. Restart after replacing artifacts. For HTTP 503 check the extended health endpoint, verify dependencies, restore matching files or retrain. Only use trusted local bundles. Use synthetic records and keep the demo on loopback.
 
 ### Churn API
 
@@ -448,7 +507,7 @@ To add a product, copy the structure of one row, give it a fresh ID and put its 
 
 ## Customer Segmentation
 
-The same local server provides a separate customer analytics dashboard. Its bundled profiles and order histories are **synthetic demo data**, generated by [generate_customers.py](tools/generate_customers.py). Names are generated from sample name lists and email addresses use the reserved `example.com` domain. The loader rejects non-demo email domains, and email addresses are not included in API responses or retained in the fitted snapshot. This demo has no authentication; never replace the sample CSVs with real customer records or expose the service to an untrusted network.
+The same local server provides a separate customer analytics dashboard. Its bundled profiles and order histories are **synthetic demo data**, generated by [generate_customers.py](tools/generate_customers.py). Names are generated from sample name lists and email addresses use the reserved `example.com` domain. The loader rejects non-demo email domains, and email addresses are not included in API responses or retained in the fitted snapshot. Never replace the sample CSVs with real customer records or expose the service to an untrusted network.
 
 The default analysis window is fixed in [config.py](backend/config.py) to **18 December 2024 through 17 December 2026**, so the sample RFM scores stay reproducible. Cancelled and fully refunded orders remain visible in history but do not count as purchases. Discounts and refunds are reconciled before calculating recency, frequency (distinct orders) and monetary value. Non-buyers remain visible without invented RFM scores.
 
@@ -733,7 +792,7 @@ Invoke-RestMethod "http://127.0.0.1:8000/products/1/similar?top_n=1" | ConvertTo
 | `POST /segments/refresh` | Revalidate and rebuild the synthetic-data snapshot; send `X-Requested-With: XMLHttpRequest` |
 | `/health?include_segmentation=true` | Product and customer-data/model readiness |
 
-Open [Swagger UI](http://127.0.0.1:8000/docs) for parameter schemas. The refresh route has no authentication and its request header is only a basic cross-site form guard, not access control; use it only with synthetic data on localhost.
+Open [Swagger UI](http://127.0.0.1:8000/docs) for parameter schemas. Refresh requires an admin session and the existing request header. Use synthetic data on localhost.
 
 ## Testing
 

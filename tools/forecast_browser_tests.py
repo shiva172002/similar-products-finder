@@ -4,13 +4,14 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from browser_tests import SIZES, URL
+from browser_tests import SIZES, URL, admin_login
 from segmentation_browser_tests import Dashboard
 from selenium import webdriver
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
 
 def check(d, downloads):
+    admin_login(d)
     p = Dashboard(d)
     p.wait = WebDriverWait(d, 60, poll_frequency=0.15)
     d.get(URL + "/sales-forecasting")

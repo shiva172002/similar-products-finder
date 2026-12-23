@@ -1,0 +1,14 @@
+{
+  "sentiment": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "rating": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ]
+}

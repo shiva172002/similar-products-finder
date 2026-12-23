@@ -96,7 +96,7 @@ export function overview(s,m) {
     </section>
   </div>${summaryTable(s)}
   <div class="box padded callout"><span data-motion="clusters"></span>
-  <div><h3>Explore the model</h3><p>See how K-Means grouped ${count(s.classified_customers)} buyers using recency, frequency and spending.</p></div>
+  <div><h3>How K-Means groups buyers</h3></div>
   <a class="secondary" href="#ml">ML Insights</a></div>`;
 }
 
@@ -169,6 +169,7 @@ export function detail(c) {
       <div><h2>${esc(c.customer_name)}</h2><p>${c.customer_id} · ${esc(c.city)}, ${esc(c.state)}</p></div>
       ${badge(c)}${c.cluster_id != null ? `<span>Cluster ${c.cluster_id}</span>` : ""}
     </div>
+    <a class="text-link" href="/review-analysis#customer/${c.customer_id}">Review history →</a>
     <dl class="facts">${values.map(([key,v]) => `<div><dt>${key}</dt><dd>${v}</dd></div>`).join("")}</dl>
   </section>
   ${c.rfm ? `<section class="box padded">
@@ -177,8 +178,9 @@ export function detail(c) {
       <h3>${label}</h3><strong>${value}</strong><b>${score}/5</b>
       <div class="ticks">${[1,2,3,4,5].map(i => `<i class="${i <= score ? "on" : ""}"></i>`).join("")}</div><p>${why}</p></div>`).join("")}</div>
   </section>` : ""}
-  <div class="pair"><section class="box padded"><h2>Why this classification?</h2><p>${esc(c.explanation)}</p>${list(c.insights)}</section>
-    <section class="box padded"><h2>Suggested actions</h2>${list(c.marketing_recommendations)}<p>Suggestions only. No messages are sent.</p></section></div>
+  <section class="box padded"><h2>Why this classification?</h2><p>${esc(c.explanation)}</p>${list(c.insights)}
+    <details class="more-info"><summary>Suggested actions</summary>${list(c.marketing_recommendations)}</details>
+  </section>
   ${c.rfm ? `<section class="box padded"><div class="box-top"><h2>Purchase behaviour</h2><span class="unit">Monthly net spending and orders</span></div>
     ${chart("monthly","Monthly customer spending and frequency")}</section>` : ""}
   <section class="box"><div class="box-top"><h2>Purchase history</h2><span class="unit">Amounts reflect discounts and refunds</span></div><div id="orders"></div></section>`;
@@ -201,14 +203,14 @@ export function profiles(s) {
         <option value="recency,monetary">Recency × Monetary</option>
       </select>
     </div>
-    <p>Each dot represents one buyer. Diamonds mark cluster centres transformed back to the original units. These are two-dimensional views of the same three-feature model.</p>
+    <p>Dots show buyers and diamonds show cluster centres in original units. Each view shows two of the three RFM measures.</p>
     <div class="visibility">${ordered(s.segments).map(g =>
       `<button data-toggle="${esc(g.segment_id)}" aria-pressed="true">${dot(g.segment_id)}${esc(short(g.segment))}</button>`).join("")}</div>
     ${chart("scatter","Customer RFM values and K-Means cluster centres")}
   </section>
   <div class="pair">${ordered(s.segments).map(g => `<article class="box padded">
     <div class="box-top">${badge(g)}${link(g,"View customers")}</div><p>${esc(g.explanation)}</p>
-    ${list(g.marketing_recommendations)}</article>`).join("")}</div>`;
+    <details class="more-info"><summary>Suggested actions</summary>${list(g.marketing_recommendations)}</details></article>`).join("")}</div>`;
 }
 
 export function rfmView(metrics) {
@@ -222,8 +224,8 @@ export function rfmView(metrics) {
   return `<div class="three">${topics.map(([key,label,meaning]) => `<section class="box padded"><h2>${label}</h2>
     <p>${meaning}</p>${chart(key, label + " distribution in customers")}</section>`).join("")}</div>
     <div class="box padded"><h2>How scores work</h2>
-      <p>Each feature gets a score from 1 to 5 based on its percentile among buyers. Tied values share a score.
-      The three digits form an RFM code and add up to a score out of 15. K-Means uses the scaled measurements directly.</p></div>
+      <p>Each measure ranks buyers from 1 to 5, with ties scored equally. More recent purchases score higher.
+      The three scores form the RFM code and total up to 15. K-Means uses the underlying scaled values.</p></div>
     <section class="box"><div class="box-top"><h2>Before and after scaling</h2><span class="unit">NumPy · log1p and Z-score</span></div>
     ${table(["Customer","Days","Orders","Net spending","R scaled","F scaled","M scaled"],rows,"Feature transformations")}
     <div class="box-note">Compress large values with log(1 + x), subtract the feature mean and divide by its standard deviation. This keeps rupee amounts from overwhelming order counts.</div></section>`;
@@ -264,7 +266,7 @@ export function machine(s, m) {
 
 export function demos(summary) {
   const examples = [...summary.demos].sort((a,b) => position(demoOrder,a.segment_id) - position(demoOrder,b.segment_id));
-  return title("Try Demo","Meet the buyer nearest each cluster centre in scaled RFM space. Choose a profile to inspect their orders and scores.") +
+  return title("Try Demo","Each example is the buyer closest to a cluster centre in scaled RFM values.") +
     `<div class="three">${examples.map(c => `<a class="box padded demo-profile" href="#customer/${c.customer_id}">
       <div class="box-top">${badge(c)}${motion(chartOrder.includes(c.segment_id) ? c.segment_id : "profile")}</div>
       <h3>${esc(c.customer_name)}</h3><p>${c.customer_id} · ${esc(c.city)}</p>

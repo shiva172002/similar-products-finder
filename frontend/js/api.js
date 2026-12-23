@@ -6,9 +6,13 @@ export async function request(path, params = {}, options = {}) {
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), options.method === "POST" || path.startsWith("/forecast") ? 60000 : 15000);
+  const timeout = setTimeout(() => controller.abort(), options.method === "POST" || path.startsWith("/forecast") || path.startsWith("/churn/") || path.startsWith("/reviews") || path.endsWith("/review-summary") ? 60000 : 15000);
   try {
     const response = await fetch(url, { ...options, signal: controller.signal });
+    if (response.status === 401 && document.body.classList.contains("analytics")) {
+      location.replace("/admin/login?next=" + encodeURIComponent(location.pathname + location.search + location.hash));
+      throw new Error("Your session expired. Sign in again.");
+    }
     const body = await response.json();
     if (!response.ok) {
       const detail = Array.isArray(body.detail) ? body.detail[0]?.msg : body.detail;

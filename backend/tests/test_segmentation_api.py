@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from sklearn.cluster import KMeans
 
 from backend.config import CUSTOMERS_PATH, REFERENCE_DATE, TRANSACTIONS_PATH
+from backend.tests.admin_client import sign_in
 from backend.main import create_app
 
 HEALTH = "/health?include_segmentation=true"
@@ -22,6 +23,7 @@ REFRESH = {"X-Requested-With": "XMLHttpRequest"}
 @pytest.fixture(scope="module")
 def client() -> Iterator[TestClient]:
     with TestClient(create_app()) as active:
+        sign_in(active)
         yield active
 
 
@@ -259,6 +261,7 @@ def test_invalid_request(client: TestClient, url: str, status: int) -> None:
 @pytest.mark.parametrize("missing", ["customers_path", "transactions_path"])
 def test_missing_data_does_not_break_products(tmp_path: Path, missing: str) -> None:
     with TestClient(create_app(**{missing: tmp_path / "absent.csv"})) as local:
+        sign_in(local)
         assert local.get("/products/1/similar").status_code == 200
         assert local.get("/customers").status_code == 503
         status = local.get(HEALTH).json()
@@ -283,6 +286,7 @@ def test_unavailable_model_and_multiline_orders(tmp_path: Path) -> None:
     with TestClient(
         create_app(customers_path=people, transactions_path=orders)
     ) as local:
+        sign_in(local)
         assert local.get("/segments/model-metrics").json()["selected_k"] == 0
         assert (
             local.get(HEALTH).json()["segmentation"]["clustering_status"]
@@ -312,6 +316,7 @@ def test_refresh_and_failure_isolation(
     original = CUSTOMERS_PATH.read_text(encoding="utf-8")
     people.write_text(original, encoding="utf-8")
     with TestClient(create_app(customers_path=people)) as local:
+        sign_in(local)
         initial = local.get("/segments/summary").json()
         assert local.post("/segments/refresh").status_code == 403
         people.write_text(

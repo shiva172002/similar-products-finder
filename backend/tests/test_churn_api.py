@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.churn_config import FEATURES, MODELS
+from backend.tests.admin_client import sign_in
 from backend.main import create_app
 from backend.services.churn_model import build, load, predict, risk, tensorflow
 from backend.services.churn_prediction import ChurnService
@@ -14,6 +15,7 @@ from backend.services.churn_prediction import ChurnService
 @pytest.fixture(scope="module")
 def client():
     with TestClient(create_app()) as c:
+        sign_in(c)
         yield c
 
 
@@ -137,6 +139,7 @@ def test_invalid(client):
 
 def test_missing_artifacts(tmp_path):
     with TestClient(create_app()) as c:
+        sign_in(c)
         c.app.state.churn = ChurnService(tmp_path)
         assert c.get("/churn/summary").status_code == 503
         assert (

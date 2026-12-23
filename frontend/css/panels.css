@@ -102,6 +102,9 @@ fieldset { padding: 0; border: none; margin: 0; min-width: 0; }
 .track span { background: var(--color, var(--accent)); display: block; border-radius: inherit; height: 100%; transform-origin: left; animation: grow .45s ease-out; }
 @keyframes grow { from { transform: scaleX(0); } }
 
+[data-feedback] { margin-block:12px; font-size:13px; }
+[data-feedback] summary { cursor:pointer; color:var(--accent); font-weight:600; }
+[data-feedback] .secondary { margin-top:8px; }
 .reasons-wrap summary {
   cursor: pointer;
   font-size: 12px;

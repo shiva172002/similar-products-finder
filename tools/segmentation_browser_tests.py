@@ -9,7 +9,7 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from browser_tests import SIZES, URL, Browser, api
+from browser_tests import SIZES, URL, Browser, admin_login, api
 from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
@@ -349,10 +349,6 @@ def storefront_privacy(page: Dashboard, example: dict) -> None:
 
 
 def main() -> None:
-    health = api("/health", include_segmentation=True)
-    assert health["engine_status"] == "ready"
-    assert health["segmentation"]["clustering_status"] == "ready"
-    summary = api("/segments/summary")
     options = webdriver.ChromeOptions()
     options.add_argument("--headless=new")
     options.add_argument("--window-size=1440,1000")
@@ -366,9 +362,14 @@ def main() -> None:
                     "features": [{"name": "prefers-reduced-motion", "value": "reduce"}],
                 },
             )
+            admin_login(driver)
+            health = api("/health", include_segmentation=True)
+            assert health["engine_status"] == "ready"
+            assert health["segmentation"]["clustering_status"] == "ready"
+            summary = api("/segments/summary")
             page = Dashboard(driver)
             storefront_privacy(page, summary["demos"][0])
-            page.click('#nav a[href="/customer-segmentation"]')
+            page.click("#admin-link")
             page.chart("distribution")
             page.click("#refresh")
             WebDriverWait(driver, 30).until(

@@ -90,7 +90,7 @@ async function reply(question, page = 1) {
   }
   const { products, total, pages } = await api.products({ ...filters, page, page_size: 3 });
   if (!products.length) {
-    return `I couldn’t match that request. Try a shorter name, a brand, or one of these questions.${prompts()}`;
+    return `No match. Try a product name or brand.${prompts()}`;
   }
   if (wantSimilar && total === 1) return matches(products[0].product_id);
   const prompt = total === 1 ? "I found one product." :
@@ -101,7 +101,7 @@ async function reply(question, page = 1) {
 
 // Only the analytics page supplies this optional handler. The storefront
 // never imports the customer API or sends it any chat text.
-export function initChat({ compare, customerReply = null, forecasting = false }) {
+export function initChat({ compare, customerReply = null, forecasting = false, churn = false, reviews = false }) {
   const panel = document.querySelector("#chat");
   const toggle = document.querySelector("#chat-toggle");
   panel.innerHTML = `
@@ -143,15 +143,17 @@ export function initChat({ compare, customerReply = null, forecasting = false })
     send.disabled = false;
     input.value = "";
     log.replaceChildren();
-    if (forecasting) {
-      message("Explore synthetic product demand."+prompts(["Forecast product 1 for 14 days","Highest demand","Explain LSTM"]));
+    if (reviews) {
+      input.placeholder="Ask about reviews…";input.maxLength=3000;
+      message(prompts(["Analyze this review: Good sound but poor battery", "Show battery complaints", "Review model accuracy"]));
+    } else if (forecasting) {
+      message(prompts(["Forecast product 1 for 14 days","Highest demand","Explain LSTM"]));
+    } else if (churn) {
+      message(prompts(["Show high risk customers", "Explain churn", "Model accuracy"]));
     } else if (customerReply) {
-      message(`Explore the synthetic customers or ask about the product catalog.${prompts([
-        "Show high-value customers", "Show at-risk customers", "Which segment generates the most revenue?",
-        "What does recency mean?", "Explain K-Means clustering",
-      ])}`);
+      message(prompts(["Show high-value customers", "Show at-risk customers", "Explain K-Means clustering"]));
     } else {
-      message(`Hi! What product would you like to explore? I can search the catalog, find similar items, and help you compare products.${prompts()}`);
+      message(prompts());
     }
   }
 
@@ -164,13 +166,17 @@ export function initChat({ compare, customerReply = null, forecasting = false })
   }
 
   async function ask(question, load = async () => {
+    if(customerReply){
+      const response=await (await import("./review-chat.js")).reviewReply(question,reviews);
+      if(response)return response;
+    }
     const answer = customerReply && await customerReply(question);
     return answer ?? reply(question);
   }) {
     if (send.disabled) return;
     message(escapeHTML(question), "user");
     input.focus({ preventScroll: true });
-    if (/\bcompare\b/i.test(question)) {
+    if (/\bcompare\b/i.test(question) && !(customerReply && /sentiment|reviews/i.test(question))) {
       message("Choose two products in the comparison window to see their similarities and differences.");
       compare();
       return;

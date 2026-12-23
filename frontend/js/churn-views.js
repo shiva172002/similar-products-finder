@@ -30,10 +30,10 @@ export function overview(s){
     ${box("Churn risk distribution",`<div class="ring-layout"><div class="ring">${chart("bands","Eligible customers by risk")}<div><strong>${count(n)}</strong>Eligible</div></div><div class="chart-list">${legend}</div></div>`,'<a class="text-link" href="#risk">View customers →</a>')}
     ${box("Average risk by segment",chart("segments","Eligible segment means"),'<span class="unit">Eligible buyers only</span>')}
     </div>
-    <p class="unit">Of ${count(s.total_customers)} accounts, ${count(s.already_inactive)} were already inactive, ${s.no_purchase_history} had no purchases and ${s.insufficient_history} lacked history. Only eligible accounts contribute to the expected count, the sum of estimated probabilities.</p>
+    <p class="unit">Expected churn sums eligible buyers’ probabilities. Excluded from ${count(s.total_customers)} accounts · ${count(s.already_inactive)} inactive, ${s.no_purchase_history} without purchases, ${s.insufficient_history} with insufficient history.</p>
     <div class="pair">
     ${box("Purchase behaviour",chart("relations","Customer risk against the selected measure"),'<select id="dimension" aria-label="Compare probability with"><option value="monetary">Net spend (₹)</option><option value="recency">Days since purchase</option><option value="frequency">Order count</option></select>')}
-    ${box("Observed churn",chart("trend","Observed churn by historical reference date")+'<p class="unit">Historical outcomes by reference date. Gaps between splits exclude overlapping prediction windows.</p>','<span class="unit">Historical snapshots</span>')}
+    ${box("Observed churn",chart("trend","Observed churn by historical reference date")+'<p class="unit">Gaps prevent prediction windows from overlapping across splits.</p>','<span class="unit">Historical snapshots</span>')}
     </div>${priority(s)}`;
 }
 
@@ -67,7 +67,7 @@ export function explorer(groups,filters){
 }
 
 export function retention(s){
-  return title("Retention Insights","These marketing suggestions use business rules. No messages or campaigns are sent.")+
+  return title("Retention Insights","Rule-based options only. No campaigns are sent.")+
     `<div class="three">${[["High-value · high risk","Offer a personal benefit and request feedback.","high-value"],["Loyal · medium risk","Reward repeat orders and time reminders to purchase gaps.","loyal"],["New · high risk","Help with onboarding and test a second-purchase incentive.","new"],["Low risk","Offer discovery and referral opportunities."],["Already inactive","Ask about barriers to returning before offering a comeback benefit."],["Declining orders","Compare consecutive 30-day windows and review replenishment timing."]].map(([name,body,id],i)=>box(name,`<p>${body}</p><button class="text-link jump" data-strategy="${i}">Find customers →</button>`)).join("")}</div>`+priority(s);
 }
 
@@ -77,9 +77,9 @@ export function prediction(r){
     ${p==null?"":`<div class="gauge" style="--score:${r.churn_percentage}%;--tone:${tone(r)}"><strong>${pct(p)}</strong></div>`}
     <div>${badge(r)}<p>${p==null?"A qualifying purchase in the previous 60 days and a complete data window are required.":`Estimated probability of no qualifying purchase in the next ${r.prediction_horizon_days} days.`}</p></div></div>
     ${bullets(r.behavioural_insights||[])}`)}
-    ${box("Retention suggestions",bullets(r.retention_recommendations)+'<p class="unit">Rule-based suggestions only. Changing an input does not establish that an action will prevent churn.</p>', '<span data-motion="retain"></span>')}</div>
+    ${box("Retention suggestions",bullets(r.retention_recommendations)+'<p class="unit">These rules suggest actions. Their effect on churn is unknown.</p>', '<span data-motion="retain"></span>')}</div>
     ${p==null?"":box("What moves this estimate?",`<div class="pair"><div>${chart("sensitivity","Change from replacing one input with its median")}</div>
-    <div><p>Each bar shows the original estimate minus the estimate with one input replaced by its training median. Positive values raise estimated risk relative to that comparison. These differences are neither additive nor causal.</p>
+    <div><p>Each bar shows how much risk changes from a training-median input to the actual value, holding other inputs fixed. Changes do not add up or prove cause.</p>
     ${bullets(r.sensitivity.slice(0,3).map(i=>i.description+" · "+count(i.value)+" vs median "+count(i.median)+" ("+i.delta_pp.toFixed(2)+" pp)"))}</div></div>`,'<span data-motion="importance"></span>')}`;
 }
 
@@ -91,6 +91,7 @@ export function detail(r,orders,similar){
     `<a class="text-link" href="/customer-segmentation#customer/${c.customer_id}">View RFM profile →</a>`)}
     ${prediction(r)}
     ${box("Monthly purchase activity",chart("months","Monthly qualifying purchases"),'<select id="measure" aria-label="Monthly measure"><option value="frequency">Purchase count</option><option value="monetary">Net spending (₹)</option><option value="avg">Average order (₹)</option></select>')}
+    <a class="text-link" href="/review-analysis#customer/${r.customer_id}">Review history →</a>
     ${box("Purchase timeline",orders.length?`<ol class="timeline">${orders.map(o=>`<li><strong>${date(o.order_date)} · ${currency(o.amount)}</strong><p>${esc(o.products.join(", "))}</p><small>${esc([...o.statuses].join(", "))} ${o.gap==null?"":" · "+o.gap+" days since previous purchase"}</small></li>`).join("")}</ol>`:"No orders on record.")}
     ${similar?box("Related products",`<p>Based on the latest purchase of ${esc(similar.selected_product.product_name)}</p><div class="three jump">${similar.recommendations.map(item=>`<a class="suggestion" href="/?similar=${item.product_id}"><img src="${esc(item.image_url)}" alt=""><span>${esc(item.product_name)}<small>${currency(item.price)} · ${item.similarity_percentage}% similar</small></span></a>`).join("")}</div>`,`<a class="text-link" href="/?similar=${r.product_id}">Similar Products Finder →</a>`):""}`;
 }

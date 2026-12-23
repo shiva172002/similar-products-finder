@@ -211,7 +211,10 @@ function openPanel(title, kind, render, replace = false) {
   panel.scrollTop = 0;
   $("#panel [data-action=close]").focus({ preventScroll: true });
   Promise.resolve().then(render).then(html => {
-    if (version === panelVersion) content.innerHTML = html;
+    if (version !== panelVersion) return;
+    content.innerHTML = html;
+    const feedback = content.querySelector("[data-feedback]");
+    if (feedback) import("./review-product.js").then(m => m.fillFeedback(feedback));
   }).catch(error => {
     if (version !== panelVersion) return;
     content.innerHTML = failure(error);

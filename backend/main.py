@@ -6,10 +6,11 @@ from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from backend.admin import install_admin, require_admin
 from backend.config import (
     ANALYSIS_START,
     CUSTOMERS_PATH,
@@ -18,7 +19,8 @@ from backend.config import (
     REFERENCE_DATE,
     TRANSACTIONS_PATH,
 )
-from backend.routes import churn, customers, forecast, health, products, segments
+from backend.routes import churn, customers, forecast, health, products, reviews, segments
+from backend.services.review_intelligence import ReviewService
 from backend.services.churn_prediction import ChurnService
 from backend.services.data_loader import load_products
 from backend.services.segmentation_service import SegmentationService
@@ -56,6 +58,7 @@ def create_app(
         app.state.segmentation = service
         app.state.churn = ChurnService()
         app.state.forecast = forecast.ForecastService()
+        app.state.reviews = ReviewService()
         if app.state.engine is not None:
             try:
                 service.refresh(app.state.engine.products)
@@ -72,12 +75,17 @@ def create_app(
         description="Content-based recommendations from a local sample catalog.",
         lifespan=lifespan,
     )
+    install_admin(app)
     app.include_router(health.router)
     app.include_router(products.router)
-    app.include_router(customers.router)
-    app.include_router(segments.router)
-    app.include_router(churn.router)
-    app.include_router(forecast.router)
+    app.include_router(reviews.public)
+    for router in (reviews.router, customers.router, segments.router, churn.router, forecast.router):
+        app.include_router(router, dependencies=[Depends(require_admin)])
+
+    @app.get("/review-analysis", include_in_schema=False)
+    @app.get("/review-analysis.html", include_in_schema=False)
+    def review_analysis() -> FileResponse:
+        return FileResponse(FRONTEND_DIR / "review-analysis.html")
 
     @app.get("/sales-forecasting", include_in_schema=False)
     @app.get("/sales-forecasting.html", include_in_schema=False)

@@ -3,14 +3,16 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from browser_tests import SIZES, URL, api
+from browser_tests import SIZES, URL, admin_login, api
 from segmentation_browser_tests import Dashboard
 from selenium import webdriver
-from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 
 def check(page, folder):
+    page.wait = WebDriverWait(page.driver, 60, poll_frequency=0.15)
     driver = page.driver
+    admin_login(driver)
     driver.get(URL + "/churn-prediction")
     s = api("/churn/summary")
     assert page.chart("bands")[0] == list(s["risk_distribution"].values())

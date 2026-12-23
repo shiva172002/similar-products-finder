@@ -12,6 +12,7 @@ export function clearCharts() {
 }
 
 export function draw(id, type, data, options = {}, plugins = []) {
+  // Replace an earlier chart on this canvas so route changes never stack charts.
   const canvas = document.getElementById(id);
   if (!canvas) return;
   charts.get(id)?.destroy();
@@ -107,6 +108,7 @@ const titles = { recency:"Recency (days)", frequency:"Frequency (orders)", monet
 const features = Object.keys(titles);
 
 export function scatter(summary, points, onBuyer) {
+  // Each segment gets customer points and a separately toggleable cluster centre.
   const [x, y] = document.getElementById("axes").value.split(",");
   const groups = ordered(summary.segments);
   const datasets = [];

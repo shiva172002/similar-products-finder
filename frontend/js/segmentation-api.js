@@ -13,7 +13,10 @@ export const analytics = {
   orders: (id, page) => request(`/customers/${encodeURIComponent(id)}/transactions`, { page, page_size: 8 }),
 };
 
-// Each page uses the same filters. Never silently export only the visible rows.
+/**
+ * Fetch every matching customer page before creating the downloadable CSV;
+ * the current screen page is not the whole filtered result.
+ */
 export async function exportCustomers(filters) {
   const rows = [["Customer ID", "Name", "City", "State", "Registered", "Segment", "Cluster",
     "First purchase", "Last purchase", "Recency (days)", "Frequency", "Monetary (INR)",

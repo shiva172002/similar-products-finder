@@ -3,6 +3,7 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const tau = Math.PI * 2;
 
+/** Draw one icon at animation progress `time` (from 0 to 1). */
 function draw(canvas, name, time) {
   const ctx = canvas.getContext("2d");
   ctx.setTransform(4, 0, 0, 4, 0, 0);
@@ -176,6 +177,7 @@ function draw(canvas, name, time) {
   ctx.restore();
 }
 
+/** Add accessible canvas icons and replay their short animation on interaction. */
 export function animateIcons(container) {
   for (const host of container.querySelectorAll("[data-motion]")) {
     let canvas = host.querySelector(":scope > .motion");

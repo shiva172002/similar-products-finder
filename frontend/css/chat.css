@@ -1,4 +1,5 @@
 /* Use the dynamic viewport height so mobile browser controls don't cover the composer. */
+/* Floating chat panel and header */
 #chat {
   --chat-bottom: calc(92px + env(safe-area-inset-bottom));
   position: fixed;
@@ -69,7 +70,7 @@
   padding: 14px;
   overflow-anchor: none;
 }
-
+/* Messages, suggested prompts, and product cards */
 .chat-message {
   width: fit-content;
   max-width: 100%;
@@ -164,6 +165,7 @@
 }
 
 #chat-form { gap: 8px; border-top: 1px solid var(--line); background: var(--panel); }
+/* Message composer and responsive behavior */
 #chat-text {
   flex: 1;
   min-width: 0;

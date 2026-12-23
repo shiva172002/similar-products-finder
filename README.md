@@ -24,6 +24,8 @@ The same server now includes **[Customer Segmentation](#customer-segmentation)**
 
 [Open the local dashboard](http://127.0.0.1:8000/customer-segmentation) · [Three customer demos](#three-customer-demos) · [Customer API](#customer-analytics-api) · [RFM and K-Means math](docs/RFM_ANALYSIS.md) · [Segment definitions](docs/SEGMENT_DEFINITIONS.md)
 
+**Current scope:** this repository implements product similarity and customer segmentation only. It does not currently generate churn labels, expose a churn-prediction endpoint, or train/load a TensorFlow/Keras churn model. The segmentation module is unsupervised RFM clustering; its segments are not churn predictions.
+
 ![Similarity AI product search and live recommendation preview](docs/storefront.png)
 
 ## Review Intelligence · sentiment and star prediction
@@ -512,6 +514,8 @@ The same local server provides a separate customer analytics dashboard. Its bund
 The default analysis window is fixed in [config.py](backend/config.py) to **18 December 2024 through 17 December 2026**, so the sample RFM scores stay reproducible. Cancelled and fully refunded orders remain visible in history but do not count as purchases. Discounts and refunds are reconciled before calculating recency, frequency (distinct orders) and monetary value. Non-buyers remain visible without invented RFM scores.
 
 The dashboard explains the difference between relative 1–5 RFM scores and the clustering inputs. K-Means uses only log-transformed, standardized numerical RFM values—not names, email addresses, product ratings or the descriptive scores. It evaluates candidate cluster counts, applies silhouette and minimum-size checks, and gives each fitted group a human-readable description. The model and analytics are loaded separately from product recommendations, so an unavailable customer dataset does not prevent the storefront from starting.
+
+No serialized model artifact is required or included: customer data is validated and the RFM scaler and K-Means model are fitted in memory when the server starts (and on an explicit dashboard refresh). This is not a supervised churn-training pipeline.
 
 ### Three customer demos
 

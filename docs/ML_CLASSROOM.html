@@ -1,0 +1,941 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four machine learning problems in one shop · Instructor edition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#192f30;font:17px/1.6 "Segoe UI",sans-serif}header{background:#103e36;color:white;position:sticky;top:0;z-index:4}nav,.controls,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}nav,main,.controls{max-width:1100px;margin:auto;padding:16px 4%}nav strong{letter-spacing:.13em;font-size:12px}nav select{flex:1;min-width:120px;max-width:100%}button,select,input{font:inherit;font-size:15px;padding:10px 12px;color:#103e36;background:white;border:1px solid #b8cec6;border-radius:7px;cursor:pointer}button:disabled{opacity:.45}button:hover{background:#ddf5e8}progress{display:block;width:100%;height:5px;border:0;accent-color:#59c694}progress::-webkit-progress-value{background:#71dba1}progress::-webkit-progress-bar{background:#0d302a}main{padding-top:32px}article{background:white;border:1px solid #d4ded8;border-radius:14px;padding:clamp(17px,4vw,45px);margin-bottom:16px;overflow-wrap:anywhere}h1,h2{letter-spacing:-.04em;font-size:clamp(28px,4vw,42px);line-height:1.12;margin:14px 0 24px;color:#114338}h1{font-size:clamp(34px,5vw,54px)}a{color:#08634f;text-underline-offset:3px}small{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.12em;color:#287860}code{font:90% Consolas,monospace;background:#edf4f2;padding:2px 4px}pre{overflow:auto;background:#102e32;color:#e2f6ed;border-radius:9px;padding:18px;line-height:1.5}pre code{background:transparent;padding:0}table{border-collapse:collapse;width:100%;font-size:.94em}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #dae4df;vertical-align:top}th{background:#e3f3ea;color:#124536}tr:nth-child(even){background:#f8faf8}.scroll{overflow:auto;margin:20px 0}li{margin-bottom:10px}.controls{justify-content:space-between;padding-top:0;padding-bottom:40px}.lab{background:#ebf6ef;border-radius:10px;padding:20px;margin:16px 0}.lab input{max-width:110px;display:block}.lab output{font-size:1.2em;font-weight:650;display:block;margin-top:8px}summary{cursor:pointer;font-weight:600}details{padding:12px;border-bottom:1px solid #d4ded8}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:15px}.flow b,.flow span{padding:12px;border-radius:6px;background:#e5f1e9}.flow b{grid-column:1/-1;background:#155541;color:white}.flow span{display:grid;place-items:center}.flow em{grid-column:1/-1;color:#217961;font-style:normal}
+@media(max-width:650px){body{font-size:16px}nav strong{display:none}nav button{font-size:13px;padding:8px}nav{gap:6px}th,td{min-width:103px;padding:8px}.flow{grid-template-columns:1fr 1fr}main{padding-top:14px}}
+@media print{header,.controls,.lab{display:none}body{background:white;font-size:11pt}article,article[hidden]{display:block!important;break-before:page;padding:0;border:none}article:first-child{break-before:auto}main{padding:0}h1,h2{font-size:21pt}tr,pre,details{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;color:black}table{font-size:10pt}.scroll{overflow:visible}a{color:#134339}}
+</style>
+<header><nav><strong>ML CLASSROOM</strong><select aria-label="Lesson" id="chapter"><option value="0">00 · Lesson plan</option><option value="1">01 · Draw the application architecture</option><option value="2">02 · Follow one click across the stack</option><option value="3">03 · What runs when?</option><option value="4">04 · Technology and the concepts behind it</option><option value="5">05 · Data model and cleaning</option><option value="6">06 · Similar products from vectors</option><option value="7">07 · RFM and customer segmentation</option><option value="8">08 · Read the clusters correctly</option><option value="9">09 · Turn buyer history into a supervised problem</option><option value="10">10 · Train the churn neural network</option><option value="11">11 · Teach the churn result honestly</option><option value="12">12 · Explain one customer</option><option value="13">13 · Build the forecasting table</option><option value="14">14 · From sliding windows to an LSTM</option><option value="15">15 · Measure forecast quality</option><option value="16">16 · Live forecasting lab</option><option value="17">17 · API map and frontend flow</option><option value="18">18 · How the software was tested</option><option value="19">19 · Show students how to design tests</option><option value="20">20 · Browser tests and debugging stories</option><option value="21">21 · Run the class practically</option><option value="22">22 · Questions for students and answer key</option></select><button id="all">Read all</button><button id="print">Print</button></nav><progress id="progress" value="1" max="23"></progress></header>
+<main><article id="part0"><small>Instructor edition · 1 / 23</small><h1>Four machine learning problems in one shop</h1>
+<p><strong>Instructor guide · 60 minutes · Python, FastAPI and browser JavaScript</strong></p>
+<p>Open with this question. “A shopper is looking at an iPhone. What can the shop learn from the product description alone? What changes when we add two years of orders? Which questions require us to wait and observe the future?”</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Business question</th>
+<th>One input example</th>
+<th>Method</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What else looks like this?</td>
+<td>Product 1</td>
+<td>Content-based ranking</td>
+<td>Ordered product IDs and similarities</td>
+</tr>
+<tr>
+<td>Which buyers behave alike?</td>
+<td>A buyer’s order history</td>
+<td>Unsupervised K-Means</td>
+<td>Cluster and business description</td>
+</tr>
+<tr>
+<td>Who might stop purchasing?</td>
+<td>Active buyer on date D</td>
+<td>Supervised binary classification</td>
+<td>Chance of no order over 60 days</td>
+</tr>
+<tr>
+<td>How many units will sell?</td>
+<td>Product history through D</td>
+<td>Supervised time-series regression</td>
+<td>30 daily quantities, sliced to 7, 14 or 30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teaching goal.</strong> Students should be able to identify the unit of analysis, allowed inputs, output, evaluation method and failure mode of each module.</p>
+<p><strong>Class plan.</strong> Spend 8 minutes on architecture and data, 8 on recommendations, 9 on segmentation, 12 on churn, 13 on forecasting and 10 on tests and discussion. Use the last sections as a lab reference. The examples come from the bundled synthetic snapshot ending 17 December 2026.</p>
+<p><a href="http://127.0.0.1:8000/">Open the shop</a> · <a href="http://127.0.0.1:8000/docs">API explorer</a> · <a href="http://127.0.0.1:8000/health?include_segmentation=true&amp;include_churn=true&amp;include_forecast=true">All services</a></p>
+</article><article id="part1"><small>Instructor edition · 2 / 23</small><h2>01 · Draw the application architecture</h2>
+<p><strong>One application serves four pages and their JSON APIs.</strong> Draw the browser at the top, the Python process in the middle and the local files at the bottom.</p>
+<div class="flow"><b>Browser · HTML, CSS, JavaScript, Chart.js</b><em>↕ HTTP requests and JSON responses</em><b>Uvicorn → FastAPI → Pydantic and routes</b><span>Product ranking<br>TF-IDF + cosine</span><span>Buyer segments<br>RFM + K-Means</span><span>Churn risk<br>Dense network</span><span>Sales units<br>LSTM network</span><em>↕ Pandas and NumPy</em><b>Local CSVs · Keras weights · NPZ scalers · JSON metrics</b></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>Code to open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser</td>
+<td>Inputs, navigation, charts, results, CSV export</td>
+<td><code>frontend/*.html</code>, <code>frontend/js/</code>, <code>frontend/css/</code></td>
+</tr>
+<tr>
+<td>HTTP server</td>
+<td>Accept requests, serve assets, run startup logic</td>
+<td><code>tools/launch.py</code>, <code>backend/main.py</code></td>
+</tr>
+<tr>
+<td>API</td>
+<td>Validate requests, select services, return results or errors</td>
+<td><code>backend/routes/</code>, <code>backend/*schemas.py</code></td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Clean data, calculate features, rank, cluster and predict</td>
+<td><code>backend/services/</code></td>
+</tr>
+<tr>
+<td>Offline jobs</td>
+<td>Generate demo data, train, validate and save</td>
+<td><code>tools/generate_*.py</code>, <code>backend/training/</code></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Local input tables, model parameters, evaluation reports</td>
+<td><code>backend/data/</code>, <code>backend/models/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ask the class.</strong> If Chrome closes, do the trained weights disappear? No. The weights remain on disk. Restarting Python clears in-memory caches and loads or rebuilds the relevant state.</p>
+</article><article id="part2"><small>Instructor edition · 3 / 23</small><h2>02 · Follow one click across the stack</h2>
+<p>Open <a href="http://127.0.0.1:8000/sales-forecasting?product_id=1&amp;horizon=7">Sales Forecasting</a>. Select product 1, choose 7 days and open the Network tab in browser developer tools. Click <strong>Generate forecast</strong>.</p>
+<pre><code class="language-json">{&quot;product_id&quot;: 1, &quot;horizon_days&quot;: 7}
+</code></pre>
+<ol>
+<li><code>sales-forecasting.js</code> reads the controls. <code>api.js</code> uses Fetch to send JSON to <code>POST /forecast</code>. GET requests such as the summary put parameters in the URL.</li>
+<li>Uvicorn receives HTTP traffic and passes it to the FastAPI app. A router maps the path and method to a Python function.</li>
+<li>Pydantic checks the request. A valid request selects exactly one product or category and one supported horizon. The service checks that the requested item exists.</li>
+<li>The first forecast request loads validated model files and calculates all product forecasts in a batch. Later requests read the fixed snapshot and slice or aggregate the results.</li>
+<li>FastAPI serializes the response. The browser renders the history, daily estimates, totals, change and chart. A request counter prevents a slow older response from overwriting a newer choice.</li>
+<li>Selecting Export CSV creates a local file from the displayed forecast. The app does not submit an order or update inventory.</li>
+</ol>
+<p><strong>Read the result aloud.</strong> “Between 11 and 17 December the sample shows 129 units. Between 18 and 24 December the model estimates 121.96. That is approximately 5.5% lower. We do not yet know future sales.”</p>
+<p><strong>Try a failure.</strong> In Swagger, send both a product and a category. Expect HTTP 422. Send a valid but unknown product ID to get 404. Missing forecast artifacts produce 503. A successful response is 200.</p>
+</article><article id="part3"><small>Instructor edition · 4 / 23</small><h2>03 · What runs when?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offline preparation</td>
+<td>Data generators produce synthetic examples. Training scripts build time-based examples, fit networks and save reports.</td>
+<td>A Python training run can take much longer than a page request.</td>
+</tr>
+<tr>
+<td>Server startup</td>
+<td>The lifespan in <code>backend/main.py</code> loads the catalogue, builds product vectors and fits a customer segmentation snapshot. It creates churn and forecast service objects.</td>
+<td>The product engine and segmentation are ready for reuse.</td>
+</tr>
+<tr>
+<td>First model use</td>
+<td>The corresponding service imports TensorFlow on demand, checks its bundle and calculates predictions. Extended health requests may trigger this step.</td>
+<td>The first request can be slower. A missing network can leave other pages usable.</td>
+</tr>
+<tr>
+<td>Subsequent requests</td>
+<td>The app reuses in-memory state. Churn detail also evaluates feature replacements. Simulated customer inputs invoke inference.</td>
+<td>A cached forecast and a new hypothetical churn estimate do different work.</td>
+</tr>
+<tr>
+<td>Data change</td>
+<td>Refresh segmentation to re-read customer data. Refresh churn to rescore. Regenerate and retrain the forecasting bundle if its data changes. Restart after model replacement.</td>
+<td>Refreshing scores and training new weights are separate operations.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three file types.</strong> A <code>.keras</code> file carries a network and learned weights. A <code>.npz</code> archive carries numerical transformations and ordering information. JSON files document feature names, versions, training history, hashes and evaluation results.</p>
+<p><strong>Instructor note.</strong> A checksum catches an accidental file mismatch. Load only trusted artifacts. The application runs locally without authentication or a database. Use synthetic data over loopback. A browser menu is not an access-control mechanism.</p>
+</article><article id="part4"><small>Instructor edition · 5 / 23</small><h2>04 · Technology and the concepts behind it</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Technology used</th>
+<th>What students should learn</th>
+<th>Where to demonstrate it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python and a virtual environment</td>
+<td>Modules, functions, classes, type hints, imports, dependency isolation</td>
+<td><code>.venv</code>, <code>requirements.txt</code>, <code>backend/</code></td>
+</tr>
+<tr>
+<td>Pandas</td>
+<td>Tables, joins, groupby, aggregation, time indexes, pivot, shift, rolling windows</td>
+<td>RFM and sales features</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>Vectorization, arrays, norms, dot products, broadcasting, transformations and shapes</td>
+<td>Similarity scores and sequence generation</td>
+</tr>
+<tr>
+<td>Scikit-learn</td>
+<td>TF-IDF, K-Means, silhouette, logistic regression, metrics and calibration</td>
+<td>Product vectors, segmentation and churn evaluation</td>
+</tr>
+<tr>
+<td>TensorFlow 2.22 and Keras 3.16</td>
+<td>Layers, losses, Adam, batches, validation, callbacks, saving and loading</td>
+<td>Dense classifier and LSTM regressor</td>
+</tr>
+<tr>
+<td>FastAPI, Pydantic, Uvicorn</td>
+<td>Routing, ASGI serving, JSON schemas, validation and dependency injection</td>
+<td><code>/docs</code> and <code>backend/routes/</code></td>
+</tr>
+<tr>
+<td>HTML, CSS, Vanilla JavaScript</td>
+<td>Forms, DOM events, ES modules, Fetch, async/await, responsive layout, themes</td>
+<td>Four pages and shared components</td>
+</tr>
+<tr>
+<td>Chart.js and Canvas</td>
+<td>Plotting data, tooltips, chart cleanup, motion icons, reduced motion</td>
+<td>Scatter plots, forecast lines, educational network</td>
+</tr>
+<tr>
+<td>Pytest, FastAPI TestClient, HTTPX2</td>
+<td>Fixtures, parameterized cases, in-process API requests, assertions</td>
+<td><code>backend/tests/</code></td>
+</tr>
+<tr>
+<td>Selenium and Chrome</td>
+<td>End-to-end interactions, screen emulation, screenshots and downloads</td>
+<td><code>tools/*browser_tests.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Other supporting tools include Git for change tracking, PowerShell for local commands, <code>threadpoolctl</code> for limiting numerical threads and Ruff for Python formatting. The analytics assistant recognizes supported text patterns and calls local APIs. It does not use an external generative AI service.</p>
+</article><article id="part5"><small>Instructor edition · 6 / 23</small><h2>05 · Data model and cleaning</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File in backend/data</th>
+<th>Row meaning</th>
+<th>Key or relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>products.csv</code></td>
+<td>150 catalogue items in 10 categories</td>
+<td>Unique product ID, name, brand, category, price, text, image and stock status</td>
+</tr>
+<tr>
+<td><code>customers.csv</code></td>
+<td>1,248 synthetic accounts</td>
+<td>Customer ID, registration date and profile</td>
+</tr>
+<tr>
+<td><code>transactions.csv</code></td>
+<td>12,497 order lines, including non-qualifying activity</td>
+<td>Order ID connects lines. Customer and product IDs link to profiles and items.</td>
+</tr>
+<tr>
+<td><code>sales_history.csv</code></td>
+<td>164,250 daily product observations</td>
+<td>Composite key of date and product ID. Independent forecasting sample.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Board diagram.</strong> One customer can have many orders. One order can have multiple product lines. A product can appear on many orders and many dates. The forecast file shares catalogue IDs but is independent of the customer ledger. Adding those two sales sources would double-count fictional activity.</p>
+<p><strong>Money exercise.</strong> A two-unit line costs ₹600 per unit, carries ₹200 discount and a ₹150 partial refund. Its recorded total is ₹1,000. Subtract the refund once for ₹850 net. A second qualifying ₹250 line on the same order brings net spend to ₹1,100 and order frequency to <strong>one</strong>.</p>
+<p>The customer cleaner validates identities, dates, quantities, currency precision and arithmetic. It handles duplicate or inconsistent records, prevents purchases before registration, and excludes cancelled and fully refunded lines from qualifying purchases. It keeps valid non-qualifying records for history. The reference date is fixed to the dataset.</p>
+<p><strong>Missing versus zero.</strong> A recorded zero means observation with no units. A missing row might mean an export outage. The sales loader rejects gaps rather than silently treating every missing day as zero.</p>
+</article><article id="part6"><small>Instructor edition · 7 / 23</small><h2>06 · Similar products from vectors</h2>
+<p><strong>Flow.</strong> Catalogue → normalized text and labels → four feature blocks → weighted product vectors → cosine similarity → exclude self → sort → top N with reasons.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Feature block</th>
+<th>Representation</th>
+<th style="text-align:right">Configured weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category</td>
+<td>One-hot indicator</td>
+<td style="text-align:right">35%</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>TF-IDF of product name, description, tags and specifications</td>
+<td style="text-align:right">30%</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Min–max scaling and 11 overlapping price bands</td>
+<td style="text-align:right">20%</td>
+</tr>
+<tr>
+<td>Brand</td>
+<td>One-hot indicator</td>
+<td style="text-align:right">15%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One-hot encoding</strong> gives each label its own column. It avoids imposing a numerical order on brands. <strong>TF-IDF</strong> gives more influence to terms that occur in a product but are unusual across the catalogue. A price at band position 2.3 receives 0.7 in band 2 and 0.3 in band 3 before normalization.</p>
+<p>The program normalizes each nonempty feature block to unit length, then multiplies by the square root of the weight. A dot product multiplies two such weights, so √w × √w = w. The concatenated vectors are compared by <strong>cosine = (A · B) / (‖A‖ × ‖B‖)</strong>. Zero vectors are guarded. Ties use product ID for consistent ordering.</p>
+<p><strong>Live calculation.</strong> <a href="http://127.0.0.1:8000/products/1/compare/11">Compare products 1 and 11</a>. The iPhone 15 Plus earns 35.00 category points, 24.40 text points, 14.10 price points and 15.00 brand points. Total <strong>88.50% similarity</strong>. The next two results for product 1 are iPhone 14 at 81.82% and Xiaomi 14 at 60.35%.</p>
+<p><strong>Ask.</strong> Does 88.50% mean an 88.50% chance of purchase? No. It measures feature similarity. To evaluate recommendation usefulness we would need relevance judgments or observed engagement. A new product with descriptive attributes can participate without a purchase history.</p>
+<p><strong>Code.</strong> <code>preprocessing.py</code> → <code>feature_engineering.py</code> → <code>similarity_engine.py</code> in <code>backend/services/</code>.</p>
+</article><article id="part7"><small>Instructor edition · 8 / 23</small><h2>07 · RFM and customer segmentation</h2>
+<p><a href="http://127.0.0.1:8000/customer-segmentation">Open Customer Segmentation</a>. Ask students to decide which customers look similar before showing the clusters.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Formula for a qualifying buyer</th>
+<th style="text-align:right">CUST0525</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recency</td>
+<td>Reference date − most recent qualifying date</td>
+<td style="text-align:right">23 days</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>Distinct qualifying order IDs</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>Monetary</td>
+<td>Sum of net purchases</td>
+<td style="text-align:right">₹26,405.75</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two separate uses of RFM.</strong> The display scores each measure in five percentile bands with midpoint ranks for ties. Lower recency is better. This customer's scores are 4, 3 and 3. The code is <strong>433</strong>, the sum is <strong>10/15</strong>. K-Means uses transformed numerical RFM values, not the three-digit code.</p>
+<ol>
+<li>Apply <code>log1p(x) = ln(1+x)</code> to reduce the effect of unusually large values while allowing zero recency.</li>
+<li>Standardize each transformed column with <code>z = (value − mean) / standard deviation</code>. This keeps rupee scale from dominating days and order counts. Constant columns use a safe divisor.</li>
+<li>K-Means assigns each buyer to the nearest centre and updates each centre to the mean of its assigned rows. Repeat until stable or the iteration limit.</li>
+<li>Evaluate feasible K values from 2 through 10, using 20 initializations, a 300-iteration cap and seed 42. Check inertia, silhouette and minimum cluster size.</li>
+<li>Interpret group profiles using business rules. The fitted algorithm supplies group membership. Application logic supplies labels such as Loyal.</li>
+</ol>
+<p><strong>Exercise.</strong> Why keep the 52 customers without qualifying history outside the clusters? Their recency is unknown. A zero value would falsely imply a purchase today.</p>
+</article><article id="part8"><small>Instructor edition · 9 / 23</small><h2>08 · Read the clusters correctly</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Current segment</th>
+<th style="text-align:right">Buyers</th>
+<th>Example ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loyal</td>
+<td style="text-align:right">281</td>
+<td>CUST0097</td>
+</tr>
+<tr>
+<td>Potential Loyal</td>
+<td style="text-align:right">211</td>
+<td>CUST0791</td>
+</tr>
+<tr>
+<td>Inactive</td>
+<td style="text-align:right">189</td>
+<td>CUST1235</td>
+</tr>
+<tr>
+<td>At-Risk</td>
+<td style="text-align:right">182</td>
+<td>CUST0758</td>
+</tr>
+<tr>
+<td>High-Value</td>
+<td style="text-align:right">173</td>
+<td>CUST1122</td>
+</tr>
+<tr>
+<td>New</td>
+<td style="text-align:right">160</td>
+<td>CUST0669</td>
+</tr>
+<tr>
+<td>No qualifying purchase history</td>
+<td style="text-align:right">52</td>
+<td>Outside K-Means</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Count check.</strong> Six clusters contain 1,196 buyers. Adding the 52 unscored accounts yields 1,248. The qualifying orders total 11,604, with ₹84,093,811.45 net spend in the synthetic ledger.</p>
+<p><strong>Inertia</strong> sums squared distances to assigned centres. More centres generally reduce inertia. The elbow looks for diminishing improvement. <strong>Silhouette</strong> compares cohesion within a group with separation from the closest other group. Values nearer 1 suggest clearer separation. Near zero means group boundaries are less distinct.</p>
+<p>The current fit reports <strong>K = 6</strong>, inertia <strong>383.63</strong> and silhouette <strong>0.5227</strong>. The elbow is at 5. The application prefers six interpretable groups when they are near the elbow, within 0.03 of the best eligible silhouette and meet the current minimum of 24 buyers per group. This is a model-selection policy. A silhouette of 0.5227 is not 52.27% accuracy.</p>
+<p><strong>Class discussion.</strong> Why does the Inactive cluster have 189 buyers while the churn screen reports 388 already inactive? One is a name assigned to a cluster based on its overall profile. The other is an individual rule requiring a purchase in the last 60 days.</p>
+<p><strong>Code.</strong> <code>rfm_analysis.py</code>, <code>feature_scaling.py</code>, <code>clustering_engine.py</code>, <code>segment_labeling.py</code> and <code>segmentation_service.py</code>. <a href="http://127.0.0.1:8000/segments/model-metrics">View the live fit</a>.</p>
+</article><article id="part9"><small>Instructor edition · 10 / 23</small><h2>09 · Turn buyer history into a supervised problem</h2>
+<p><a href="http://127.0.0.1:8000/churn-prediction">Open Churn Prediction</a>. Start with the target definition before showing the neural network.</p>
+<pre><code class="language-text">2 Jan 2026                 30 Jun │ 1 Jul               29 Aug
+├──── 180 observed days ──────────┤├──── 60 future days ─────┤
+                └─ active in 60? ─┘    No purchase → label 1
+                            D          Any purchase → label 0
+</code></pre>
+<p>The observation window ends on D. Eligibility requires at least one net purchase in D−59 through D. Features use only history available by D. The target uses D+1 through D+60. A date with an incomplete outcome window cannot supply a training label. The fixed current snapshot can be scored even though its outcomes remain unknown.</p>
+<p><strong>Ten model inputs.</strong> Days since last purchase, account tenure, qualifying order count in 180 days, mean net order value, counts in the last 30, 60 and 90 days, mean inter-order gap, spending percentage change between adjacent 30-day windows and the fraction of attempted orders with refunds. Names, emails, IDs, segment labels and future orders are excluded.</p>
+<p><strong>Trend exercise.</strong> Going from eight to two orders gives 100 × (2−8)/8 = −75%. Going from zero to one has no finite percentage baseline. Keep that distinction on screen. The network uses zero spending-change encoding when the prior period is empty, with counts giving context.</p>
+<p><strong>Leakage exercise.</strong> Add a purchase dated 4 July. It can change the outcome for 30 June. It must never change the features computed on 30 June. The ledger lacks refund-event timestamps, so the project assumes recorded adjustments were available on the order date. A production system needs time-stamped events to verify this.</p>
+</article><article id="part10"><small>Instructor edition · 11 / 23</small><h2>10 · Train the churn neural network</h2>
+<p><strong>Network.</strong> 10 scaled values → Dense 64 ReLU → dropout 30% → Dense 32 ReLU → dropout 20% → Dense 16 ReLU → one sigmoid probability.</p>
+<ul>
+<li>A neuron computes <code>z = Σ(wᵢxᵢ) + b</code>. Weights change the influence of inputs. A bias shifts the result. ReLU returns the larger of zero and z. Sigmoid maps z to <code>1 / (1 + exp(−z))</code>. A score of zero gives 0.5.</li>
+<li>Fit missing-value medians and clipping bounds on training rows. Apply log transforms to selected skewed features, then standardize with training means and deviations. Reuse those parameters for validation, test and serving.</li>
+<li>A forward pass produces p. Binary cross-entropy penalizes confident mistakes. For a positive example with p = 0.8, loss is −ln(0.8) ≈ 0.223. Backpropagation computes gradients and Adam updates weights after batches of 32. Dropout masks units during training only.</li>
+<li>Training allowed 100 epochs. Validation loss controlled checkpointing, learning-rate reduction and early stopping. Training ended after 49 epochs with epoch 39 restored.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Reference dates</th>
+<th style="text-align:right">Examples</th>
+<th style="text-align:right">No order</th>
+<th style="text-align:right">Churn rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 Jun 2025 – 12 Mar 2026, training</td>
+<td style="text-align:right">13,551</td>
+<td style="text-align:right">2,989</td>
+<td style="text-align:right">22.06%</td>
+</tr>
+<tr>
+<td>11 May – 30 Jun 2026, validation</td>
+<td style="text-align:right">3,542</td>
+<td style="text-align:right">1,075</td>
+<td style="text-align:right">30.35%</td>
+</tr>
+<tr>
+<td>29 Aug – 18 Oct 2026, test</td>
+<td style="text-align:right">3,448</td>
+<td style="text-align:right">394</td>
+<td style="text-align:right">11.43%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The training script steps forward by ten days and removes boundary dates so each split's labels finish before the next split's target period. There are 20,541 examples from 1,025 buyers. Examples from the same buyer are related. Validation chooses the binary threshold by F1. Test data estimates later performance.</p>
+</article><article id="part11"><small>Instructor edition · 12 / 23</small><h2>11 · Teach the churn result honestly</h2>
+<p><strong>Put this matrix on the board.</strong> Rows are observed outcomes and columns are model decisions at the validation-selected threshold of 16.98%.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test outcome</th>
+<th style="text-align:right">Predicted return</th>
+<th style="text-align:right">Predicted inactivity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Returned</td>
+<td style="text-align:right">660 true negatives</td>
+<td style="text-align:right">2,394 false positives</td>
+</tr>
+<tr>
+<td>No order</td>
+<td style="text-align:right">70 false negatives</td>
+<td style="text-align:right">324 true positives</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Calculation or interpretation</th>
+<th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>(660 + 324) / 3,448</td>
+<td style="text-align:right">28.54%</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>324 / (324 + 2,394)</td>
+<td style="text-align:right">11.92%</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>324 / (324 + 70)</td>
+<td style="text-align:right">82.23%</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Harmonic mean of precision and recall</td>
+<td style="text-align:right">0.2082</td>
+</tr>
+<tr>
+<td>ROC-AUC</td>
+<td>Ability to rank positive examples above negative ones</td>
+<td style="text-align:right">0.5427</td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td>Average precision for the churn class</td>
+<td style="text-align:right">0.1317</td>
+</tr>
+<tr>
+<td>Brier</td>
+<td>Mean squared error of probabilities against 0/1 outcomes</td>
+<td style="text-align:right">0.1207</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ask before revealing the answer.</strong> If a marketer can contact only 100 people, is recall enough? No. Of 2,718 positive flags only 324 were true. Precision, contact cost and incremental effect matter.</p>
+<p>Always predicting return would achieve 88.57% accuracy and catch zero churn cases. Recency-only logistic regression had ROC-AUC 0.6058, better than the neural network. Full logistic regression scored 0.6017. The shift from 30.35% validation prevalence to 11.43% in testing is a warning. The network also ranks weakly. These results do not justify automatic campaigns.</p>
+<p><strong>Engineering lesson.</strong> A correct implementation can deliver a weak predictive model. Better evidence requires time-stamped outcomes, more periods, fresh hold-outs, calibration checks and comparison against simpler alternatives.</p>
+<div class="lab"><strong>Class exercise · Change the false alarms</strong><p>Hold 324 true positives and 70 missed cases fixed. Explore hypothetical precision.</p><label>False positives <input id="false" type="number" min="0" max="3054" value="2394"></label><output id="precision"></output></div></article><article id="part12"><small>Instructor edition · 13 / 23</small><h2>12 · Explain one customer</h2>
+<p><a href="http://127.0.0.1:8000/churn-prediction#customer/CUST0525">Open CUST0525</a> · <a href="http://127.0.0.1:8000/churn-prediction#predict">Try the simulator</a>.</p>
+<p><strong>Observed history.</strong> Rahul Yadav has 11 qualifying purchases over the full analysis period. In the latest 180 days there is only one. His last purchase was 23 days ago. The latest 30 days had one purchase worth ₹2,089.05, compared with zero in the preceding 30 days. There is no measured percentage decline here.</p>
+<p><strong>Prediction.</strong> His historical segment is Loyal, while the estimated probability of no purchase over the next 60 days is 65.91%. The labels answer different questions across different windows.</p>
+<p><strong>Display bands.</strong> Low below 30%, Medium from 30% to below 60%, High from 60% to below 80%, Very High from 80% onward. The separate binary cutoff is 16.98%. An estimate of 20% is Low Risk and still crosses the binary cutoff.</p>
+<p><strong>Population check.</strong> 808 eligible + 388 already inactive + 52 with no purchase history = 1,248. Among eligible accounts there are 662 Low, 138 Medium, 8 High and 0 Very High. Summed probabilities give 195.24 expected cases under the model. Historical spend associated with the top two bands is ₹309,151.90. Neither number is an observed future loss.</p>
+<p><strong>How explanations work.</strong> Global importance measures validation ROC-AUC change after shuffling one column five times. Local sensitivity replaces one input at a time with its training median. For this buyer the single-order gap code is zero. Replacing it with 23.33 days reduces the estimate by about 11.31 percentage points. That hypothetical combination may be impossible for one order. The difference does not establish causality.</p>
+<p><strong>Action.</strong> Retention suggestions use explicit rules and the historical segment. Related items come from the existing product engine. The simulator does not write to customer records or contact anyone.</p>
+</article><article id="part13"><small>Instructor edition · 14 / 23</small><h2>13 · Build the forecasting table</h2>
+<p><a href="http://127.0.0.1:8000/sales-forecasting">Open Sales Forecasting</a>. Ask why the team used another dataset.</p>
+<p>The 730-day customer ledger contains qualifying sales on just 10,238 of 109,500 possible product-days. Without an exhaustive sales ledger we cannot infer that the other 90.65% were true zeros. The project generates a separate sample with seed 42, seasonal changes, weekend variation, product growth or decline, random shocks, occasional spikes and count noise.</p>
+<p><strong>Panel size.</strong> 1,095 consecutive days × 150 products = 164,250 observations from 19 December 2023 through 17 December 2026. There are 4,554 simulated zeros. The target is units sold, not rupee revenue.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input at timestamp t</th>
+<th>Formula</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lag 1, lag 7</td>
+<td>Sales at t−1 and t−7</td>
+<td>Latest and same-weekday behaviour</td>
+</tr>
+<tr>
+<td>Mean 7, mean 28</td>
+<td>Shift back one day, then average 7 or 28 observations</td>
+<td>Recent versus longer level</td>
+</tr>
+<tr>
+<td>Weekday sine and cosine</td>
+<td>sin and cos of 2π × weekday / 7</td>
+<td>Sunday sits next to Monday</td>
+</tr>
+<tr>
+<td>Month sine and cosine</td>
+<td>sin and cos of 2π × (month−1) / 12</td>
+<td>December sits next to January</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example.</strong> Previous week in chronological order: 10, 12, 15, 13, 16, 11, 14. Yesterday = 14. Same weekday last week = 10. Seven-day moving average = 91 / 7 = 13. Including today's unknown sales would leak the target.</p>
+<pre><code class="language-python"># Each column in this Pandas table is a different product.
+past = sales.shift(1)
+lag_7 = sales.shift(7)
+weekly_mean = past.rolling(7).mean()
+</code></pre>
+<p>The application divides sales by that product's mean over the training prefix, floored at one. It reverses this transformation before reporting units. The calendar features are already bounded.</p>
+</article><article id="part14"><small>Instructor edition · 15 / 23</small><h2>14 · From sliding windows to an LSTM</h2>
+<p><strong>Trace the shapes.</strong> For each product the model receives 28 time steps with eight values per step. A batch has shape <code>(batch, 28, 8)</code>. One sample returns 30 estimates. The oldest step needs 28 earlier observations, so the full raw history requirement is 55 days.</p>
+<pre><code class="language-text">Past daily sales → shifted features → 28 × 8 matrix
+                                         ↓
+                                 LSTM, 20 units
+                                         ↓
+                                Dense, 32 ReLU
+                                         ↓
+                                30 softplus values
+                                         ↓
+                Restore units → first 7, 14 or all 30 days
+</code></pre>
+<p><strong>Explain memory simply.</strong> At each step, the forget gate controls what stays in the cell state. The input gate decides which proposed updates to store. The output gate controls what memory contributes to the hidden state. The same learned parameters process each time step. Backpropagation through time trains these parameters.</p>
+<p><strong>Why this output?</strong> Softplus, <code>ln(1 + exp(z))</code>, gives nonnegative estimates without a ceiling of one. Sigmoid suits a probability. Unit forecasts may exceed one. A fractional demand estimate is an expected quantity. Round an inventory order when required, not the evaluation inputs.</p>
+<p><strong>Direct forecasting.</strong> The model produces all 30 days in one pass. It never needs tomorrow's observed quantity to predict the day after. Category forecasts add aligned product estimates before rounding. Category evaluation compares these sums against actual category totals.</p>
+<p><strong>Training.</strong> Seed 42, Adam at 0.003 initially, mean squared loss, batch size 256, validation monitoring, early stopping and learning-rate reduction. The saved run completed 35 epochs, best epoch 35, about 38 seconds of fitting on the original machine. The shared model was fitted to 26,700 product sequences. Both validation and testing have 750 sequences.</p>
+</article><article id="part15"><small>Instructor edition · 16 / 23</small><h2>15 · Measure forecast quality</h2>
+<p>Training targets run 12 February 2024 to 18 February 2026. Validation targets run 21 February to 20 July 2026. Testing covers 21 July to 17 December 2026. Validation and testing each contain five separate 30-day blocks. At each origin past observations up to that date are available. Weights remain frozen.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">Days per origin</th>
+<th style="text-align:right">LSTM MAE</th>
+<th style="text-align:right">LSTM RMSE</th>
+<th style="text-align:right">Last value RMSE</th>
+<th style="text-align:right">Repeat week RMSE</th>
+<th style="text-align:right">7-day mean RMSE</th>
+<th style="text-align:right">LSTM MAPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3.97</td>
+<td style="text-align:right">5.45</td>
+<td style="text-align:right">7.61</td>
+<td style="text-align:right">7.25</td>
+<td style="text-align:right">6.14</td>
+<td style="text-align:right">28.81%</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td style="text-align:right">4.02</td>
+<td style="text-align:right">5.59</td>
+<td style="text-align:right">7.79</td>
+<td style="text-align:right">7.36</td>
+<td style="text-align:right">6.24</td>
+<td style="text-align:right">29.00%</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">4.10</td>
+<td style="text-align:right">5.68</td>
+<td style="text-align:right">7.97</td>
+<td style="text-align:right">7.51</td>
+<td style="text-align:right">6.36</td>
+<td style="text-align:right">29.86%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Read carefully.</strong> The numbers above pool daily product errors across the first 7, 14 or 30 days of each block. A 30-day RMSE of 5.68 is a daily product quantity error measure. It is not an error of 5.68 on a monthly total.</p>
+<ul>
+<li><strong>MAE</strong> averages absolute error. <strong>MSE</strong> averages squared error. <strong>RMSE</strong> takes the square root of MSE, giving large misses extra influence.</li>
+<li><strong>MAPE</strong> averages 100 × absolute error / actual over positive actuals. For 30 days, 642 of 22,500 product-days had zero actual sales and were excluded only from MAPE. Never interpret 100 − MAPE as accuracy.</li>
+<li><strong>WAPE</strong> divides total absolute error by total observed units. <strong>Bias</strong> averages forecast − actual. Product 30-day WAPE was 22.39% and bias was −0.21 units. Category 30-day RMSE was 29.70 and MAPE was 8.08%. The aggregation level changes the scale.</li>
+</ul>
+<p><strong>Board exercise.</strong> Actual [0, 4], forecast [1, 2]. Absolute errors [1, 2]. MAE = 1.5, MSE = 2.5, RMSE ≈ 1.58, MAPE = 50% on one valid row, WAPE = 75%, bias = −0.5. Discuss why the percentages differ.</p>
+</article><article id="part16"><small>Instructor edition · 17 / 23</small><h2>16 · Live forecasting lab</h2>
+<p>Open <a href="http://127.0.0.1:8000/sales-forecasting">the dashboard</a> and choose <strong>7 days</strong>. Read the solid history and dashed future separately.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th style="text-align:right">Previous seven days</th>
+<th style="text-align:right">Forecast for 18–24 Dec 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple iPhone 15, ID 1</td>
+<td style="text-align:right">129</td>
+<td style="text-align:right">121.96</td>
+</tr>
+<tr>
+<td>Sony WH-1000XM5, ID 2</td>
+<td style="text-align:right">171</td>
+<td style="text-align:right">160.29</td>
+</tr>
+<tr>
+<td>Nike Air Max 270, ID 3</td>
+<td style="text-align:right">138</td>
+<td style="text-align:right">126.82</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Switch to <a href="http://127.0.0.1:8000/sales-forecasting?product_id=1&amp;horizon=7#backtest">Backtest</a></strong>. Set the reference to 17 November 2026. These dates already have outcomes. Ask students to identify the biggest miss.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nov 2026</th>
+<th style="text-align:right">18</th>
+<th style="text-align:right">19</th>
+<th style="text-align:right">20</th>
+<th style="text-align:right">21</th>
+<th style="text-align:right">22</th>
+<th style="text-align:right">23</th>
+<th style="text-align:right">24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forecast</td>
+<td style="text-align:right">14.83</td>
+<td style="text-align:right">14.92</td>
+<td style="text-align:right">15.26</td>
+<td style="text-align:right">18.33</td>
+<td style="text-align:right">18.04</td>
+<td style="text-align:right">15.29</td>
+<td style="text-align:right">14.73</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">19</td>
+</tr>
+</tbody>
+</table></div>
+<p>The total forecast was 111.39 versus 125 observed units. The biggest error was the first day, under by about 12.17. Daily MAE was 4.91 and RMSE 6.31. Calculations use full precision before formatting.</p>
+<p><strong>Switch to <a href="http://127.0.0.1:8000/sales-forecasting?product_id=1&amp;horizon=7#inventory">Inventory planning</a></strong>. Use 100 units on hand, 10 safety units and 5 lead-time days. With 121.96 units of projected sales, the suggested order is max(0, ceil(121.96 + 10 − 100)) = <strong>32 units</strong>. Approximate coverage is 100 ÷ (121.96 / 7) = 5.74 days. Reorder point uses the first five daily forecasts plus safety stock.</p>
+<p>Inventory is an explicit simulation because the catalogue records stock status without reliable unit counts. It assumes no incoming stock. The model estimates demand. The calculator applies a policy and creates no order.</p>
+<div class="lab"><strong>Try the seven-day example · 121.96 estimated units</strong><div class="row"><label>Stock<input type="number" id="stock" min="0" value="100"></label><label>Safety units<input type="number" id="safety" min="0" value="10"></label></div><output id="order"></output></div></article><article id="part17"><small>Instructor edition · 18 / 23</small><h2>17 · API map and frontend flow</h2>
+<p><a href="http://127.0.0.1:8000/docs">Open Swagger</a> and select <strong>Try it out</strong>. The application uses one origin. The browser requests data when the user changes the page or a control.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Routes and use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalogue</td>
+<td>GET <code>/products</code>, <code>/products/{id}</code>, <code>/categories</code>, <code>/brands</code>, <code>/stats</code> and <code>/showcase</code> for search, filters and browsing</td>
+</tr>
+<tr>
+<td>Ranking</td>
+<td>GET <code>/products/{id}/similar?top_n=3</code> and <code>/products/{id}/compare/{other_id}</code></td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>GET <code>/customers</code>, <code>/customers/{id}</code>, <code>/customers/{id}/segment</code> and <code>/customers/{id}/transactions</code></td>
+</tr>
+<tr>
+<td>Segmentation</td>
+<td>GET <code>/segments/summary</code>, <code>/segments/analytics</code>, <code>/segments/model-metrics</code> and <code>/segments/{segment_id}/customers</code>. POST <code>/segments/refresh</code> rebuilds the snapshot.</td>
+</tr>
+<tr>
+<td>Churn</td>
+<td>GET <code>/churn/summary</code>, <code>/churn/customers</code>, <code>/churn/customer/{id}</code>, <code>/churn/analytics</code>, <code>/churn/model-metrics</code>, <code>/churn/feature-importance</code> and <code>/churn/retention/{id}</code></td>
+</tr>
+<tr>
+<td>Churn inference</td>
+<td>POST <code>/churn/predict</code> accepts an ID or the ten features. POST <code>/churn/predict-batch</code> accepts 1–200 IDs. POST <code>/churn/refresh</code> rescores. Use the UI for refresh operations.</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>POST <code>/forecast</code> with a product ID or category plus horizon. GET <code>/forecast/summary</code>, <code>/forecast/model-metrics</code> and <code>/forecast/backtest</code></td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>GET <code>/health</code> retains the original response. Add <code>include_segmentation=true</code>, <code>include_churn=true</code> and <code>include_forecast=true</code> for individual services.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Frontend code tour.</strong> <code>app.js</code> controls shopping interactions, <code>components.js</code> renders product details, <code>api.js</code> centralizes Fetch timeouts and errors, and <code>chat.js</code> handles chat interaction. Each analytics page has its own controller. The pages reuse styles, charts and motion icons. Theme preference is stored locally. The shopping chat has no customer analytics callback.</p>
+</article><article id="part18"><small>Instructor edition · 19 / 23</small><h2>18 · How the software was tested</h2>
+<p><strong>Fresh verification.</strong> The project test suite completed with <strong>143 passed</strong> in 30.40 seconds in this teaching-guide run. The count includes parameterized cases. Browser scripts run separately. Times vary by machine.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test file under backend/tests</th>
+<th style="text-align:right">Cases</th>
+<th>What to explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_data.py</code></td>
+<td style="text-align:right">6</td>
+<td>Catalogue parsing, cleaning and invalid data</td>
+</tr>
+<tr>
+<td><code>test_similarity.py</code></td>
+<td style="text-align:right">18</td>
+<td>Encoding, vectors, independent similarity calculation, ranking, ties and unknown products</td>
+</tr>
+<tr>
+<td><code>test_api.py</code></td>
+<td style="text-align:right">36</td>
+<td>Catalogue API results, filters, validation, health and error behaviour</td>
+</tr>
+<tr>
+<td><code>test_rfm.py</code></td>
+<td style="text-align:right">6</td>
+<td>Qualifying orders, refunds, grouping and customer scores</td>
+</tr>
+<tr>
+<td><code>test_clustering.py</code></td>
+<td style="text-align:right">17</td>
+<td>Scaling, group selection, repeatability and small datasets</td>
+</tr>
+<tr>
+<td><code>test_segmentation_api.py</code></td>
+<td style="text-align:right">24</td>
+<td>Customer data, filters, transactions, refresh and compatibility</td>
+</tr>
+<tr>
+<td><code>test_churn_features.py</code></td>
+<td style="text-align:right">4</td>
+<td>Purchase windows, target boundaries, future-order isolation and scaling</td>
+</tr>
+<tr>
+<td><code>test_churn_api.py</code></td>
+<td style="text-align:right">13</td>
+<td>Saved weights, risk cutoffs, real inference, simulation, batch, eligibility and failure isolation</td>
+</tr>
+<tr>
+<td><code>test_forecast.py</code></td>
+<td style="text-align:right">19</td>
+<td>Dates, lags, shapes, leakage, metrics, horizon validation, category sums and unavailable artifacts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How Pytest works here.</strong> Fixtures load reusable data. Small constructed examples have known answers. Parameterization repeats the same assertion at multiple boundaries. FastAPI TestClient runs requests against the real application in-process. Temporary paths isolate deliberately incomplete bundles. Floating-point results use tolerances.</p>
+<p><strong>Ask.</strong> Could 143 passing tests coexist with a poor model? Yes. Tests can establish that the code computes the intended quantity. Independent outcomes establish whether that quantity is useful.</p>
+</article><article id="part19"><small>Instructor edition · 20 / 23</small><h2>19 · Show students how to design tests</h2>
+<p>Use the pattern <strong>Arrange → Act → Assert</strong>. Arrange known inputs, run a single operation, then compare with an independently derived expectation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Arrange and act</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time leakage</td>
+<td>Change all sales at index 60 and later to 99,999. Rebuild the input for the forecast that starts at 60.</td>
+<td>Earlier input arrays are identical.</td>
+</tr>
+<tr>
+<td>Product isolation</td>
+<td>Product A has values 0…99. Product B has 1,000…1,099. At index 60 inspect the first lag.</td>
+<td>A = 59, B = 1,059.</td>
+</tr>
+<tr>
+<td>Churn boundary</td>
+<td>Put a qualifying order exactly 60 days after D. Move it to day 61.</td>
+<td>Label changes from 0 to 1. Historical features stay the same.</td>
+</tr>
+<tr>
+<td>Zero sales</td>
+<td>Use actual [0,4] and forecast [1,2].</td>
+<td>MAPE skips one observation. RMSE still includes both.</td>
+</tr>
+<tr>
+<td>Category reconciliation</td>
+<td>Request a category and sum all product forecasts in that category for the same horizon.</td>
+<td>Totals agree within numerical tolerance.</td>
+</tr>
+<tr>
+<td>Save and restore</td>
+<td>Save the classifier, reload, feed identical arrays. Separately recompute the forecast report.</td>
+<td>Classifier scores match within tolerance. The recorded forecast evaluation reproduced the saved metrics.</td>
+</tr>
+<tr>
+<td>Missing model</td>
+<td>Point the forecast service at an empty test directory.</td>
+<td>Forecast summary returns 503 while the product API returns 200.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Small live lab.</strong> Show the relevant tests and run them from the repository root.</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest backend/tests/test_forecast.py -v
+.\.venv\Scripts\python.exe -m pytest backend/tests/test_churn_features.py -v
+.\.venv\Scripts\python.exe -m pytest -q
+</code></pre>
+<p><strong>Extra exercise.</strong> Write a test asserting that the seven-day output matches the first seven unrounded values of the 30-day response for the same product. Ask why the input date and model version must be identical.</p>
+</article><article id="part20"><small>Instructor edition · 21 / 23</small><h2>20 · Browser tests and debugging stories</h2>
+<p><strong>Evidence from the implementation run.</strong> The four saved Selenium logs show successful final runs. These are earlier browser results, separate from the fresh Pytest run. The scripts use headless Chrome against a running FastAPI server, wait for visible elements, exercise controls and inspect chart data or console errors.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Script in tools</th>
+<th>Interaction examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>browser_tests.py</code></td>
+<td>Search, sorting, filters, recommendations, compare tray, shopping assistant, theme, images and fallbacks</td>
+</tr>
+<tr>
+<td><code>segmentation_browser_tests.py</code></td>
+<td>Real segment counts, drill-down, search by name and ID, pagination, filtered CSV, RFM details and charts</td>
+</tr>
+<tr>
+<td><code>churn_browser_tests.py</code></td>
+<td>Risk selection, downloads, sensitivity, forecasts for hypothetical buyer behaviour, scenario comparison and assistant</td>
+</tr>
+<tr>
+<td><code>forecast_browser_tests.py</code></td>
+<td>Three product examples, horizon changes, category selection, CSV download, backtest, inventory view, training curves and forecast chat</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Responsive testing.</strong> The sales script checked 14 viewport sizes. Widths were 320, 360, 375, 390, 430, 768, 820, 1,024, 1,251, 1,280, 1,321, 1,366, 1,440 and 1,920 pixels. It alternated themes and checked horizontal overflow, chart rendering and console errors. These are emulated Chrome viewports. They do not certify every real device or accessibility requirement.</p>
+<p><strong>Debugging story 1.</strong> The JSON request used an integer horizon, while query parameters arrived as strings. The browser received 422. The solution validated the three permitted query strings and converted them to integers.</p>
+<p><strong>Debugging story 2.</strong> At 1,280 pixels the chat button overlapped the theme control. A screenshot and overflow assertion revealed the issue. The compact menu now covers this width and a browser test opens it.</p>
+<p><strong>Limits.</strong> These checks do not measure real commercial outcomes, load at production scale, penetration resistance or long-term model drift. Customer data remains synthetic.</p>
+</article><article id="part21"><small>Instructor edition · 22 / 23</small><h2>21 · Run the class practically</h2>
+<p><strong>Before class.</strong> Open the repository in VS Code and use the existing virtual environment. The examples below require no package installation. For browser tests, Chrome, Selenium and a compatible driver must already be available. Start one server only. If the app is already running, go directly to the second terminal.</p>
+<pre><code class="language-powershell"># Terminal 1 — project root
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+</code></pre>
+<pre><code class="language-powershell"># Terminal 2 — inspect actual results
+$b = 'http://127.0.0.1:8000'
+Invoke-RestMethod &quot;$b/health?include_segmentation=true&amp;include_churn=true&amp;include_forecast=true&quot;
+(Invoke-RestMethod &quot;$b/products/1/similar?top_n=3&quot;).recommendations
+(Invoke-RestMethod &quot;$b/customers/CUST0525&quot;).rfm
+Invoke-RestMethod &quot;$b/churn/predict&quot; -Method Post -ContentType 'application/json' -Body '{&quot;customer_id&quot;:&quot;CUST0525&quot;}'
+$r = Invoke-RestMethod &quot;$b/forecast&quot; -Method Post -ContentType 'application/json' -Body '{&quot;product_id&quot;:1,&quot;horizon_days&quot;:7}'
+$r.forecast | Format-Table
+</code></pre>
+<pre><code class="language-powershell"># Evaluate saved models without fitting new weights
+.\.venv\Scripts\python.exe -m backend.training.evaluate_churn_model
+.\.venv\Scripts\python.exe -m backend.training.evaluate_forecast_model
+</code></pre>
+<pre><code class="language-powershell"># Run browser suites with installed drivers only
+$env:SE_OFFLINE = 'true'
+$env:SE_AVOID_STATS = 'true'
+.\.venv\Scripts\python.exe tools/browser_tests.py
+.\.venv\Scripts\python.exe tools/segmentation_browser_tests.py
+.\.venv\Scripts\python.exe tools/churn_browser_tests.py
+.\.venv\Scripts\python.exe tools/forecast_browser_tests.py
+</code></pre>
+<p><strong>Optional retraining lab.</strong> Use a separate class copy and stop its server before replacing weights. Run <code>python -m backend.training.train_churn_model</code> or <code>python -m backend.training.train_forecast_model</code> with that copy's environment activated. Regular demonstrations need neither training command. The preparation scripts <code>tools/generate_customers.py</code> and <code>tools/generate_sales_data.py</code> can change datasets. Leave the supplied samples intact during a normal lesson.</p>
+</article><article id="part22"><small>Instructor edition · 23 / 23</small><h2>22 · Questions for students and answer key</h2>
+
+<details><summary>Which module works with product descriptions and no buyer history?</summary>The content-based recommender. It encodes the catalogue and ranks vectors.</details>
+<details><summary>Why should brand IDs not be treated as ordinary numbers?</summary>ID differences carry no natural distance. One-hot encoding avoids imposing an order.</details>
+<details><summary>Why scale RFM?</summary>K-Means uses distances. Large monetary magnitudes could overwhelm days and counts.</details>
+<details><summary>Who supplied the cluster names?</summary>Business logic interprets learned cluster profiles. K-Means itself returns cluster assignments.</details>
+<details><summary>Can a loyal buyer have high churn risk?</summary>Yes. The group summarizes historical behaviour. The classifier estimates a specific future event.</details>
+<details><summary>Why do we need a validation set and a test set?</summary>Validation helps select model settings. Test outcomes measure performance after those decisions.</details>
+<details><summary>Why is 88.57% accuracy misleading here?</summary>A classifier predicting return for everyone misses all 394 churn events.</details>
+<details><summary>What is future leakage?</summary>Using information unavailable at prediction time. Examples include a rolling average that contains the target day or a scaler fitted using test rows.</details>
+<details><summary>Why use one LSTM for 150 products?</summary>Per-product scaling makes shared learning practical. It reduces training overhead, though unusual products may need individual models.</details>
+<details><summary>Why can a forecast contain 121.96 units?</summary>It is an estimate of expected quantity. A purchase-order policy decides how to convert that estimate to whole units.</details>
+<details><summary>Does a passing browser test prove useful predictions?</summary>No. It checks the user workflow. Independent evaluation measures forecasting or classification performance.</details>
+<details><summary>What would you improve first?</summary>Obtain reliable time-stamped sales, stock and refund events. Compare against simple baselines on new periods, monitor changes, and add access controls before using real records.</details>
+
+<p><strong>Closing line.</strong> “For every ML system, ask what one row represents, what was known at the time, which answer the model produces, and what evidence would convince us that the answer helps.”</p>
+<p><strong>Further reading in this project.</strong> <a href="RFM_ANALYSIS.md">RFM</a> · <a href="SEGMENT_DEFINITIONS.md">Business labels</a> · <a href="CHURN_PREDICTION.md">Churn architecture</a> · <a href="CHURN_FEATURES.md">Churn inputs</a> · <a href="MODEL_EVALUATION.md">Classifier evaluation</a> · <a href="RETENTION_STRATEGIES.md">Retention rules</a> · <a href="SALES_FORECASTING.md">Sales forecasting</a></p>
+</article></main><div class="controls"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+<script>
+const $=id=>document.getElementById(id), parts=[...document.querySelectorAll("article")];
+let index=0,all=false;
+function show(n){
+ index=Math.max(0,Math.min(parts.length-1,n));$("chapter").value=index;
+ parts.forEach((el,i)=>el.hidden=!all&&i!==index);
+ $("progress").value=index+1;$("page").textContent=all?"All lessons":(index+1)+" / "+parts.length+" · Use ← and →";
+ $("prev").disabled=!index;$("next").disabled=index===parts.length-1;
+ $("all").textContent=all?"One lesson":"Read all";
+ window.scrollTo(0,0);
+}
+function go(i){all=false;show(i)}
+$("chapter").onchange=e=>go(+e.target.value);
+$("all").onclick=()=>{all=!all;show(index)};
+$("prev").onclick=()=>go(index-1);$("next").onclick=()=>go(index+1);
+document.onkeydown=e=>{if(e.target.matches("input,select")||e.altKey||e.ctrlKey)return;if(e.key==="ArrowRight")go(index+1);if(e.key==="ArrowLeft")go(index-1)};
+$("print").onclick=()=>window.print();
+window.onbeforeprint=()=>document.querySelectorAll("details").forEach(el=>el.open=true);
+function lab(){
+ $("precision").textContent=$("false").value!==""&&$("false").checkValidity()?"Precision · "+(32400/(324+Number($("false").value))).toFixed(2)+"%":"Enter 0 to 3,054";
+ $("order").textContent=["stock","safety"].every(k=>$(k).value!==""&&$(k).checkValidity())?"Order "+Math.max(0,Math.ceil(121.96+Number($("safety").value)-Number($("stock").value)))+" units":"Enter whole, nonnegative units";
+}
+document.oninput=lab;lab();show(0);
+</script></html>

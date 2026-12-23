@@ -1,6 +1,16 @@
-# Similar Products Finder – Content-Based Recommendation System
+# AI-Powered E-Commerce Intelligence Platform
 
 **Similarity AI** helps you start with one product, find its closest matches and see what drives each score. The sample catalog contains **150 products across 10 categories and 67 brands**. A single FastAPI server delivers the storefront and computes the recommendations on your computer.
+
+| Module | What you can demonstrate |
+|---|---|
+| Similar Products Finder | Search, compare and explain content-based matches |
+| Customer Segmentation | Explore RFM scores and six K-Means groups |
+| Churn Prediction | Inspect 60-day churn scores and evaluation |
+| Sales Demand Forecasting | Forecast 7, 14 or 30 days of demand with an LSTM |
+| Review Intelligence | Classify sentiment and predict stars with a shared text encoder |
+
+[Installation](docs/INSTALLATION_GUIDE.md) · [Architecture](docs/SYSTEM_ARCHITECTURE.md) · [API](docs/API_DOCUMENTATION.md) · [Model validation](docs/ML_MODEL_VALIDATION_REPORT.md) · [Deployment](docs/DEPLOYMENT_GUIDE.md) · [Interview prep](docs/INTERVIEW_PREPARATION.md) · [Technical report](docs/FINAL_PROJECT_REPORT.md)
 
 [Run on Windows](#run-on-windows) · [Try the demos](#three-live-demos) · [Understand the math](#how-the-model-works) · [Explore the API](#api-reference) · [Run tests](#testing)
 
